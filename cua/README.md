@@ -24,7 +24,7 @@ cua-driver autostart kick
 
 Linux：运行上面 macOS 的安装命令，再在桌面会话里保持 `cua-driver serve` 运行。/ Run the macOS install line above, then keep `cua-driver serve` running in your desktop session. 详见 / See [Cua's quickstart](https://cua.ai/docs/cua-driver/quickstart).
 
-安装程序把 `cua-driver` 放在 `~/.local/bin`，Reina 要能在 PATH 里找到它。/ The installer puts `cua-driver` in `~/.local/bin`, and Reina has to find it on its PATH.
+安装程序把 `cua-driver` 放在 `~/.local/bin`。Reina 启动时读你登录 shell 的 PATH，所以终端里能运行 `cua-driver`，Reina 就能找到它；安装程序改了 shell 配置的话，重开 Reina。/ The installer puts `cua-driver` in `~/.local/bin`. Reina reads your login shell's PATH when it starts, so if `cua-driver` runs in a terminal, Reina finds it; restart Reina if the installer changed your shell files.
 
 ## 插件里有什么 / What it holds
 
