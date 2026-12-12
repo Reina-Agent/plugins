@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "cua-driver": {
+      "command": "cua-driver",
+      "args": [
+        "mcp"
+      ],
+      "env": {
+        "DO_NOT_TRACK": "1"
+      }
+    }
+  }
+}

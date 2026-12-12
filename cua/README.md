@@ -1,0 +1,46 @@
+# Cua Driver
+
+让 Agent 通过 [Cua Driver](https://github.com/trycua/cua) 看见并操作这台电脑上的应用（macOS、Windows、Linux）。默认在后台操作窗口，不抢你的鼠标和焦点。
+
+Lets the agent see and use the apps on this computer (macOS, Windows, Linux) through [Cua Driver](https://github.com/trycua/cua). By default it works on windows in the background, without taking over your mouse or focus.
+
+## 先装 Cua Driver / Install Cua Driver first
+
+macOS:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://cua.ai/driver/install.sh)"
+cua-driver permissions grant
+```
+
+在系统设置里给 CuaDriver 打开「辅助功能」和「屏幕与系统录音」。/ In System Settings, switch on Accessibility and Screen & System Audio Recording for CuaDriver.
+
+Windows (PowerShell):
+
+```powershell
+irm https://cua.ai/driver/install.ps1 | iex
+cua-driver autostart kick
+```
+
+Linux：运行上面 macOS 的安装命令，再在桌面会话里保持 `cua-driver serve` 运行。/ Run the macOS install line above, then keep `cua-driver serve` running in your desktop session. 详见 / See [Cua's quickstart](https://cua.ai/docs/cua-driver/quickstart).
+
+安装程序把 `cua-driver` 放在 `~/.local/bin`，Reina 要能在 PATH 里找到它。/ The installer puts `cua-driver` in `~/.local/bin`, and Reina has to find it on its PATH.
+
+## 插件里有什么 / What it holds
+
+- MCP 服务器 `cua-driver mcp`，安装时由你确认。/ The MCP server `cua-driver mcp`, which you approve when installing.
+- Cua 自己的技能 `cua-driver`，原样照搬。/ Cua's own `cua-driver` skill, unchanged.
+
+Reina 启动的 MCP 进程带 `DO_NOT_TRACK=1`，它自己不发遥测。macOS 上它把请求转给 CuaDriver 应用，应用的遥测用 `cua-driver telemetry disable` 关闭。
+
+The MCP process Reina starts has `DO_NOT_TRACK=1`, so it sends no telemetry itself. On macOS it hands requests to the CuaDriver app; `cua-driver telemetry disable` turns that app's telemetry off.
+
+## 更新 / Updates
+
+技能每天从 trycua/cua 同步到这里，Reina 会自动装上新版本。Cua Driver 本身不会自动更新，用 `cua-driver update --apply` 更新。
+
+The skill is copied here from trycua/cua every day, and Reina installs the new version by itself. Cua Driver itself doesn't update on its own: run `cua-driver update --apply`.
+
+## 许可 / License
+
+MIT，版权归 Cua AI, Inc.，见 [LICENSE.md](LICENSE.md)。/ MIT, © Cua AI, Inc.; see [LICENSE.md](LICENSE.md).
