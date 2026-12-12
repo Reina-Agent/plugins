@@ -66,6 +66,10 @@ update() {
   else
     echo "$plugin: \"$version\" is not a SemVer version, so the plugin keeps its version." >&2
   fi
+  icon="$(jq -r '.icon // empty' "$manifest")"
+  if [ -n "$icon" ] && [ ! -f "$root/$plugin/$icon" ]; then
+    echo "$plugin: its logo $icon is no longer there; Reina shows its first letter instead." >&2
+  fi
   if [ -n "$(git -C "$root" status --porcelain -- "$plugin")" ]; then
     echo "$plugin $(jq -r .version "$manifest"): $origin"
   fi

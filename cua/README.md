@@ -41,6 +41,8 @@ The MCP process Reina starts has `DO_NOT_TRACK=1`, so it sends no telemetry itse
 
 The skill is copied here from trycua/cua every day, and Reina installs the new version by itself. Cua Driver itself doesn't update on its own: run `cua-driver update --apply`.
 
+`logo.png` 是 Cua Driver 的图标（trycua/cua 的 `docs/src/assets/cua-driver-icon-black.png`），缩到 256 像素。/ `logo.png` is Cua Driver's icon (`docs/src/assets/cua-driver-icon-black.png` in trycua/cua), scaled to 256 pixels.
+
 ## 许可 / License
 
 MIT，版权归 Cua AI, Inc.，见 [LICENSE.md](LICENSE.md)。/ MIT, © Cua AI, Inc.; see [LICENSE.md](LICENSE.md).

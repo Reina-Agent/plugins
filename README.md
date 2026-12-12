@@ -1,14 +1,16 @@
 # Reina plugins
 
-Reina 的官方插件目录。Reina 设置里的「插件 → 插件目录」和 `reina plugin catalog` 直接列出这个仓库里的插件，不需要另外维护列表。
+Reina 的官方插件目录。Reina 的插件页和 `reina plugin catalog` 直接列出这个仓库里的插件，不需要另外维护列表。
 
-Official plugins for [Reina](https://github.com/Reina-Agent/Reina). Reina's plugin catalog (Settings → Plugins → Catalog, and `reina plugin catalog`) lists what this repository holds; there is no list file to keep.
+Official plugins for [Reina](https://github.com/Reina-Agent/Reina). Reina's Plugins page and `reina plugin catalog` list what this repository holds; there is no list file to keep.
 
 ## 添加插件 / Adding a plugin
 
 一个插件一个文件夹，清单放在 `.reina-plugin/plugin.json`。推到默认分支后，十分钟内出现在 Reina 的插件目录里（点「刷新」立即出现）。也认 Claude Code 的 `.claude-plugin/plugin.json` 和 Codex 的 `.codex-plugin/plugin.json`。
 
 One folder per plugin, with its manifest at `.reina-plugin/plugin.json`. Once it is on the default branch, it shows up in Reina's catalog within ten minutes (Refresh shows it at once). Claude Code's `.claude-plugin/plugin.json` and Codex's `.codex-plugin/plugin.json` work too.
+
+完整步骤（许可、图标、同步脚本、发布前检查）见 [AGENTS.md](AGENTS.md)。/ The full steps (license, logo, sync script, checking before you push) are in [AGENTS.md](AGENTS.md).
 
 ```text
 web-browser/
@@ -45,6 +47,7 @@ web-browser/
 
 - `name`：小写字母、数字和连字符 / lowercase letters, digits and hyphens.
 - `version`：完整的 SemVer，例如 1.2.3 / a full SemVer version, such as 1.2.3.
+- `icon`（可选）：插件文件夹里的 PNG、SVG、JPEG 或 WebP 图标，最大 128 KiB，显示在 Reina 的插件列表里 / optional: a PNG, SVG, JPEG or WebP logo in the plugin's folder, at most 128 KiB, shown in Reina's plugin list.
 - 至少声明一项 `skills`、`mcpServers` 或 `hooks` / declare at least one of `skills`, `mcpServers` or `hooks`.
 - 清单里的路径都在插件自己的文件夹里；不能有带 install 脚本的 `package.json` / every path stays inside the plugin's folder; no `package.json` with install scripts.
 
