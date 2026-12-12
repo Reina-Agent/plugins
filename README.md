@@ -51,6 +51,32 @@ web-browser/
 - 至少声明一项 `skills`、`mcpServers` 或 `hooks` / declare at least one of `skills`, `mcpServers` or `hooks`.
 - 清单里的路径都在插件自己的文件夹里；不能有带 install 脚本的 `package.json` / every path stays inside the plugin's folder; no `package.json` with install scripts.
 
+插件要用到需要用户另外安装的程序时，加一个 `.reina-plugin/setup.json`（可选，清单里不用列）。Reina 发现程序不在 PATH 上时，会在插件页给出安装命令：用户看过命令、点了确认，才在终端窗口里运行。只有网址的程序（比如要下载的 App）显示「打开官网」。
+
+When a plugin needs a program the user installs separately, add `.reina-plugin/setup.json` (optional, not listed in the manifest). When the program isn't on PATH, Reina's plugin page shows its install commands and runs them in a terminal window only after the user has seen them and said yes. A program with only a `url` (an app to download, say) gets an Open website button.
+
+```json
+{
+  "schemaVersion": 1,
+  "tools": [
+    {
+      "command": "cua-driver",
+      "name": "Cua Driver",
+      "install": {
+        "macos": "/bin/bash -c \"$(curl -fsSL https://cua.ai/driver/install.sh)\"",
+        "windows": "irm https://cua.ai/driver/install.ps1 | iex",
+        "linux": "/bin/bash -c \"$(curl -fsSL https://cua.ai/driver/install.sh)\""
+      },
+      "url": "https://cua.ai/docs/cua-driver/quickstart"
+    }
+  ]
+}
+```
+
+- `command`：程序在 PATH 上的名字 / the program's name on PATH.
+- `install`（可选）：按系统写（`macos`、`windows`、`linux`），macOS 和 Linux 用 bash，Windows 用 PowerShell；多行用 `\n` 分开 / optional, per system: bash on macOS and Linux, PowerShell on Windows; separate lines with `\n`.
+- `url`（可选）：https 网址，下载页或安装说明 / optional: an https page to download it or read how to install it. `install` 和 `url` 至少写一个 / give at least one of `install` and `url`.
+
 ## 安装和更新 / Installing and updating
 
 安装前，Reina 会列出插件会运行的每条命令（MCP 服务器、钩子），用户同意后才装。从这里装的插件会自动更新；运行的命令有变化时，会先请用户审核。

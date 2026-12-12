@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "tools": [
+    {
+      "command": "cua-driver",
+      "name": "Cua Driver",
+      "install": {
+        "macos": "/bin/bash -c \"$(curl -fsSL https://cua.ai/driver/install.sh)\"\n\"$HOME/.local/bin/cua-driver\" permissions grant",
+        "windows": "irm https://cua.ai/driver/install.ps1 | iex\ncua-driver autostart kick",
+        "linux": "/bin/bash -c \"$(curl -fsSL https://cua.ai/driver/install.sh)\""
+      },
+      "url": "https://cua.ai/docs/cua-driver/quickstart"
+    }
+  ]
+}

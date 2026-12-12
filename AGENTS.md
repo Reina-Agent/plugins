@@ -17,6 +17,10 @@ Reina-Agent/Reina.
      `env` when the tool reads it.
    - `README.md` in Chinese and English: what the plugin does, what to install first (with the commands), where it
      comes from, the license.
+   - `.reina-plugin/setup.json` when the plugin needs a program the user installs separately (format in the
+     README): its `command`, `name`, the README's install commands per system (`macos`, `windows`, `linux`) and a
+     `url`. Reina's plugin page offers them and runs them in a terminal once the user agrees, so copy them exactly
+     and keep them in the README too. A program installed from a download page gets only a `url`.
 3. **A logo** (`icon`), when the upstream project has an official one: a PNG, SVG, JPEG or WebP in the plugin's
    folder, at most 128 KiB, roughly square. Reina shows it on a white tile, so a dark mark on a transparent
    background is fine. Scale large images down (`sips -Z 256 in.png --out logo.png` on macOS) and name the source

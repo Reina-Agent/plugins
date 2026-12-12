@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "tools": [
+    {
+      "command": "ego-browser",
+      "name": "ego lite",
+      "url": "https://lite.ego.app/"
+    }
+  ]
+}
