@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "name": "ego",
+  "version": "2.3.0",
+  "displayName": "ego lite",
+  "description": "Lets the agent browse in ego lite, a browser built for agents that shares your signed-in sessions without touching your own tabs. Needs the ego lite app (macOS, Windows).",
+  "author": "Reina-Agent, from citrolabs/ego-lite",
+  "skills": [
+    "skills/ego-browser/SKILL.md"
+  ]
+}
