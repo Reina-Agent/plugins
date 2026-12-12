@@ -1,0 +1,37 @@
+name: Sync upstream plugins
+
+# Copies the skills of the plugins that come from other projects (cua, ego)
+# every day. Only skill text and versions change, so Reina installs the result
+# by itself; see scripts/sync-upstream.sh.
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Copy the upstream skills
+        run: |
+          scripts/sync-upstream.sh > "$RUNNER_TEMP/changes"
+          cat "$RUNNER_TEMP/changes"
+      - name: Commit what changed
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing changed upstream."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit --quiet -m "Sync plugins from upstream" -m "$(cat "$RUNNER_TEMP/changes")"
+          git push

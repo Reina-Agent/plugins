@@ -46,10 +46,21 @@ web-browser/
 - `name`：小写字母、数字和连字符 / lowercase letters, digits and hyphens.
 - `version`：完整的 SemVer，例如 1.2.3 / a full SemVer version, such as 1.2.3.
 - 至少声明一项 `skills`、`mcpServers` 或 `hooks` / declare at least one of `skills`, `mcpServers` or `hooks`.
-- 清单里的路径都在插件自己的文件夹里，不能带安装脚本 / every path stays inside the plugin's folder; no install scripts.
+- 清单里的路径都在插件自己的文件夹里；不能有带 install 脚本的 `package.json` / every path stays inside the plugin's folder; no `package.json` with install scripts.
 
 ## 安装和更新 / Installing and updating
 
 安装前，Reina 会列出插件会运行的每条命令（MCP 服务器、钩子），用户同意后才装。从这里装的插件会自动更新；运行的命令有变化时，会先请用户审核。
 
 Before installing, Reina shows every command a plugin runs (MCP servers, hooks) and installs it only once the user agrees. Plugins installed from here update by themselves; when the commands they run change, the user reviews the update first.
+
+## 来自其他项目的插件 / Plugins from other projects
+
+这些插件的技能照搬自原项目，[sync-upstream](.github/workflows/sync-upstream.yml) 每天同步一次。同步只改技能、许可文件和版本号，不改插件运行的命令，所以 Reina 会自动装上。原项目里出现 Reina 不接受的文件时，同步会失败，不会推给用户。
+
+The skills of these plugins come from their own projects, and [sync-upstream](.github/workflows/sync-upstream.yml) copies them again every day. It changes only skills, license files and versions, never the commands a plugin runs, so Reina installs each update by itself. An upstream change that Reina would refuse fails the sync instead of reaching users.
+
+| 插件 / Plugin | 做什么 / What it does | 原项目 / Project | 许可 / License |
+| --- | --- | --- | --- |
+| [cua](cua/) | 操作这台电脑上的应用 / Uses the apps on this computer | [trycua/cua](https://github.com/trycua/cua) | MIT |
+| [ego](ego/) | 用 ego lite 浏览网页 / Browses with ego lite | [citrolabs/ego-lite](https://github.com/citrolabs/ego-lite) | MIT |
