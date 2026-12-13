@@ -48,12 +48,12 @@ web-browser/
 - `name`：小写字母、数字和连字符 / lowercase letters, digits and hyphens.
 - `version`：完整的 SemVer，例如 1.2.3 / a full SemVer version, such as 1.2.3.
 - `icon`（可选）：插件文件夹里的 PNG、SVG、JPEG 或 WebP 图标，最大 128 KiB，显示在 Reina 的插件列表里 / optional: a PNG, SVG, JPEG or WebP logo in the plugin's folder, at most 128 KiB, shown in Reina's plugin list.
-- 至少声明一项 `skills`、`mcpServers` 或 `hooks` / declare at least one of `skills`, `mcpServers` or `hooks`.
+- 至少声明一项 `skills`、`mcpServers`、`hooks`、`hostBindings`，或者提供有效的 `.reina-plugin/setup.json`（纯配置页插件） / declare at least one of `skills`, `mcpServers`, `hooks`, `hostBindings`, or provide a valid `.reina-plugin/setup.json` (configuration-only plugin).
 - 清单里的路径都在插件自己的文件夹里；不能有带 install 脚本的 `package.json` / every path stays inside the plugin's folder; no `package.json` with install scripts.
 
-插件要用到需要用户另外安装的程序时，加一个 `.reina-plugin/setup.json`（可选，清单里不用列）。Reina 发现程序不在 PATH 上时，会在插件页给出安装命令：用户看过命令、点了确认，才在终端窗口里运行。只有网址的程序（比如要下载的 App）显示「打开官网」。
+插件需要用户另外安装程序、检查本机配置状态或提供一键配置动作时，加一个 `.reina-plugin/setup.json`（可选，清单里不用列）。Reina 会在插件的详情配置页里展示环境状态（只读检测，不自动执行任何命令）和快捷操作按钮；所有终端命令都在用户看过完整脚本并确认后才在终端窗口里运行。只有网址的程序或动作显示打开链接按钮。
 
-When a plugin needs a program the user installs separately, add `.reina-plugin/setup.json` (optional, not listed in the manifest). When the program isn't on PATH, Reina's plugin page shows its install commands and runs them in a terminal window only after the user has seen them and said yes. A program with only a `url` (an app to download, say) gets an Open website button.
+When a plugin needs a program installed separately, read-only status checks, or one-click configuration actions, add `.reina-plugin/setup.json` (optional, not listed in the manifest). Reina renders a dedicated Configuration page for the plugin showing live read-only status and action buttons; every terminal script is shown to the user for confirmation before opening in a terminal window. Link-only entries open their `https://` URL.
 
 ```json
 {
@@ -69,13 +69,33 @@ When a plugin needs a program the user installs separately, add `.reina-plugin/s
       },
       "url": "https://cua.ai/docs/cua-driver/quickstart"
     }
+  ],
+  "checks": [
+    {
+      "id": "reina-acp",
+      "label": "Reina ACP 配置",
+      "type": "json_key",
+      "path": "~/.t3/userdata/settings.json",
+      "key": "providerInstances.acpRegistry_reina.enabled",
+      "equals": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "configure-acp",
+      "label": "写入 Reina ACP 配置",
+      "buttonLabel": "一键配置",
+      "variant": "primary",
+      "satisfiesCheck": "reina-acp",
+      "run": { "macos": "…", "windows": "…", "linux": "…" }
+    }
   ]
 }
 ```
 
-- `command`：程序在 PATH 上的名字 / the program's name on PATH.
-- `install`（可选）：按系统写（`macos`、`windows`、`linux`），macOS 和 Linux 用 bash，Windows 用 PowerShell；多行用 `\n` 分开 / optional, per system: bash on macOS and Linux, PowerShell on Windows; separate lines with `\n`.
-- `url`（可选）：https 网址，下载页或安装说明 / optional: an https page to download it or read how to install it. `install` 和 `url` 至少写一个 / give at least one of `install` and `url`.
+- `tools`（可选）：外部依赖程序（`command`、`name`、`description`、`install`、`url`）。
+- `checks`（可选）：只读环境检查，支持 `command`、`env`、`file_exists`、`json_key`（路径必须在 `~/` 下或通过 `envDir` 指定，从不执行命令）。
+- `actions`（可选）：交互式配置动作（`id`、`label`、`description`、`buttonLabel`、`variant`、`icon`、`requires`、`satisfiesCheck`、`run`、`url`），`tools`/`checks`/`actions` 至少写一项。
 
 ## 安装和更新 / Installing and updating
 

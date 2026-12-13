@@ -4,12 +4,125 @@
     {
       "command": "t3",
       "name": "T3 Code",
+      "description": "T3 Code CLI 与本地/远程服务（t3），用于接入 Reina ACP 与手机远程访问。",
       "install": {
-        "macos": "curl -fsSL https://t3.codes/install.sh | sh || exit $?\nexport PATH=\"$HOME/.local/bin:$PATH\"\nrun_node() {\n  if command -v node >/dev/null 2>&1; then\n    node \"$@\"\n  elif [ -x \"/Applications/Reina.app/Contents/MacOS/Reina\" ]; then\n    ELECTRON_RUN_AS_NODE=1 \"/Applications/Reina.app/Contents/MacOS/Reina\" \"$@\"\n  else\n    return 127\n  fi\n}\nrun_node -e 'const fs=require(\"fs\"),os=require(\"os\"),path=require(\"path\");const p=path.join(process.env.T3CODE_HOME||path.join(os.homedir(),\".t3\"),\"userdata\",\"settings.json\");fs.mkdirSync(path.dirname(p),{recursive:true});const raw=fs.existsSync(p)?fs.readFileSync(p,\"utf8\").trim():\"\";const data=raw?JSON.parse(raw):{};const app=\"/Applications/Reina.app/Contents/Resources/bin/reina\";const onPath=(process.env.PATH||\"\").split(\":\").some((d)=>{if(!d)return false;try{return fs.statSync(path.join(d,\"reina\")).isFile();}catch{return false;}});const cmd=onPath?\"reina\":(fs.existsSync(app)?app:\"reina\");data.providerInstances={...(data.providerInstances||{}),acpRegistry_reina:{driver:\"acpRegistry\",displayName:\"Reina\",enabled:true,config:{source:\"local\",commandPath:cmd,commandArgs:[\"acp\"]}}};const tmp=p+\".tmp\";fs.writeFileSync(tmp,JSON.stringify(data,null,2)+\"\\n\",\"utf8\");fs.renameSync(tmp,p);console.log(\"Configured Reina ACP in \"+p);if(!onPath&&cmd===\"reina\")console.log(\"Note: enable the reina CLI in Reina -> Settings -> General -> Command line.\");' || echo \"T3 Code installed. Run \\$t3code in Reina to write ~/.t3/userdata/settings.json.\"\nif command -v t3 >/dev/null 2>&1; then\n  echo \"\"\n  echo \"Starting T3 Code remote & background-service setup (t3 up)...\"\n  t3 up || true\nfi\necho \"\"\necho \"Next steps / 下一步:\"\necho \"  1. Open T3 Code (app, web, or mobile) and add your workspace folder.\"\necho \"  2. Go to Settings -> Providers -> Reina -> Native sessions -> List sessions -> Import.\"\necho \"  3. Need help later? Click Use on t3code:t3code in Reina's Plugins page.\"",
-        "linux": "curl -fsSL https://t3.codes/install.sh | sh || exit $?\nexport PATH=\"$HOME/.local/bin:$PATH\"\nif command -v node >/dev/null 2>&1; then\n  node -e 'const fs=require(\"fs\"),os=require(\"os\"),path=require(\"path\");const p=path.join(process.env.T3CODE_HOME||path.join(os.homedir(),\".t3\"),\"userdata\",\"settings.json\");fs.mkdirSync(path.dirname(p),{recursive:true});const raw=fs.existsSync(p)?fs.readFileSync(p,\"utf8\").trim():\"\";const data=raw?JSON.parse(raw):{};const onPath=(process.env.PATH||\"\").split(\":\").some((d)=>{if(!d)return false;try{return fs.statSync(path.join(d,\"reina\")).isFile();}catch{return false;}});data.providerInstances={...(data.providerInstances||{}),acpRegistry_reina:{driver:\"acpRegistry\",displayName:\"Reina\",enabled:true,config:{source:\"local\",commandPath:\"reina\",commandArgs:[\"acp\"]}}};const tmp=p+\".tmp\";fs.writeFileSync(tmp,JSON.stringify(data,null,2)+\"\\n\",\"utf8\");fs.renameSync(tmp,p);console.log(\"Configured Reina ACP in \"+p);if(!onPath)console.log(\"Note: enable the reina CLI in Reina -> Settings -> General -> Command line.\");'\nelse\n  echo \"T3 Code installed. Run \\$t3code in Reina to write ~/.t3/userdata/settings.json.\"\nfi\nif command -v t3 >/dev/null 2>&1; then\n  echo \"\"\n  echo \"Starting T3 Code remote & background-service setup (t3 up)...\"\n  t3 up || true\nfi\necho \"\"\necho \"Next steps / 下一步:\"\necho \"  1. Open T3 Code (app, web, or mobile) and add your workspace folder.\"\necho \"  2. Go to Settings -> Providers -> Reina -> Native sessions -> List sessions -> Import.\"\necho \"  3. Need help later? Click Use on t3code:t3code in Reina's Plugins page.\"",
-        "windows": "irm https://t3.codes/install.ps1 | iex\nif ($?) {\n  $t3Home = if ($env:T3CODE_HOME) { $env:T3CODE_HOME } else { Join-Path $HOME '.t3' }\n  $p = Join-Path $t3Home 'userdata\\settings.json'\n  New-Item -ItemType Directory -Force -Path (Split-Path $p) | Out-Null\n  $raw = if (Test-Path $p) { Get-Content -Raw -Encoding UTF8 $p } else { '' }\n  $data = if ($raw -and $raw.Trim()) { $raw | ConvertFrom-Json } else { [pscustomobject]@{} }\n  if (-not $data.PSObject.Properties['providerInstances'] -or $null -eq $data.providerInstances) { $data | Add-Member -Force -NotePropertyName providerInstances -NotePropertyValue ([pscustomobject]@{}) }\n  $reina = [pscustomobject]@{ driver = 'acpRegistry'; displayName = 'Reina'; enabled = $true; config = [pscustomobject]@{ source = 'local'; commandPath = 'reina'; commandArgs = @('acp') } }\n  $data.providerInstances | Add-Member -Force -NotePropertyName acpRegistry_reina -NotePropertyValue $reina\n  $tmp = \"$p.tmp\"\n  [System.IO.File]::WriteAllText($tmp, (($data | ConvertTo-Json -Depth 10) + \"`n\"), (New-Object System.Text.UTF8Encoding $false))\n  Move-Item -Force $tmp $p\n  Write-Host \"Configured Reina ACP in $p\"\n  if (-not (Get-Command reina -ErrorAction SilentlyContinue)) { Write-Host 'Note: enable the reina CLI in Reina -> Settings -> General -> Command line.' }\n  $env:PATH = [Environment]::GetEnvironmentVariable('Path', 'User') + ';' + [Environment]::GetEnvironmentVariable('Path', 'Machine')\n  if (Get-Command t3 -ErrorAction SilentlyContinue) {\n    Write-Host ''\n    Write-Host 'Starting T3 Code remote & background-service setup (t3 up)...'\n    t3 up\n  }\n  Write-Host ''\n  Write-Host 'Next steps / 下一步:'\n  Write-Host '  1. Open T3 Code (app, web, or mobile) and add your workspace folder.'\n  Write-Host '  2. Go to Settings -> Providers -> Reina -> Native sessions -> List sessions -> Import.'\n  Write-Host '  3. Need help later? Click Use on t3code:t3code in Reina''s Plugins page.'\n}"
+        "macos": "curl -fsSL https://t3.codes/install.sh | sh || exit $?\nexport PATH=\"$HOME/.local/bin:$PATH\"\nrun_node() {\n  if command -v node >/dev/null 2>&1; then\n    node \"$@\"\n  elif [ -x \"/Applications/Reina.app/Contents/MacOS/Reina\" ]; then\n    ELECTRON_RUN_AS_NODE=1 \"/Applications/Reina.app/Contents/MacOS/Reina\" \"$@\"\n  else\n    return 127\n  fi\n}\nrun_node -e 'const fs=require(\"fs\"),os=require(\"os\"),path=require(\"path\");const p=path.join(process.env.T3CODE_HOME||path.join(os.homedir(),\".t3\"),\"userdata\",\"settings.json\");fs.mkdirSync(path.dirname(p),{recursive:true});const raw=fs.existsSync(p)?fs.readFileSync(p,\"utf8\").trim():\"\";const data=raw?JSON.parse(raw):{};const app=\"/Applications/Reina.app/Contents/Resources/bin/reina\";const onPath=(process.env.PATH||\"\").split(\":\").some((d)=>{if(!d)return false;try{return fs.statSync(path.join(d,\"reina\")).isFile();}catch{return false;}});const cmd=onPath?\"reina\":(fs.existsSync(app)?app:\"reina\");data.providerInstances={...(data.providerInstances||{}),acpRegistry_reina:{driver:\"acpRegistry\",displayName:\"Reina\",enabled:true,config:{source:\"local\",commandPath:cmd,commandArgs:[\"acp\"]}}};const tmp=p+\".tmp\";fs.writeFileSync(tmp,JSON.stringify(data,null,2)+\"\\n\",\"utf8\");fs.renameSync(tmp,p);console.log(\"Configured Reina ACP in \"+p);if(!onPath&&cmd===\"reina\")console.log(\"Note: enable the reina CLI in Reina -> Settings -> General -> Command line.\");'",
+        "linux": "curl -fsSL https://t3.codes/install.sh | sh || exit $?\nexport PATH=\"$HOME/.local/bin:$PATH\"\nif command -v node >/dev/null 2>&1; then\n  node -e 'const fs=require(\"fs\"),os=require(\"os\"),path=require(\"path\");const p=path.join(process.env.T3CODE_HOME||path.join(os.homedir(),\".t3\"),\"userdata\",\"settings.json\");fs.mkdirSync(path.dirname(p),{recursive:true});const raw=fs.existsSync(p)?fs.readFileSync(p,\"utf8\").trim():\"\";const data=raw?JSON.parse(raw):{};const onPath=(process.env.PATH||\"\").split(\":\").some((d)=>{if(!d)return false;try{return fs.statSync(path.join(d,\"reina\")).isFile();}catch{return false;}});data.providerInstances={...(data.providerInstances||{}),acpRegistry_reina:{driver:\"acpRegistry\",displayName:\"Reina\",enabled:true,config:{source:\"local\",commandPath:\"reina\",commandArgs:[\"acp\"]}}};const tmp=p+\".tmp\";fs.writeFileSync(tmp,JSON.stringify(data,null,2)+\"\\n\",\"utf8\");fs.renameSync(tmp,p);console.log(\"Configured Reina ACP in \"+p);if(!onPath)console.log(\"Note: enable the reina CLI in Reina -> Settings -> General -> Command line.\");'\nfi",
+        "windows": "irm https://t3.codes/install.ps1 | iex\nif ($?) {\n  $t3Home = if ($env:T3CODE_HOME) { $env:T3CODE_HOME } else { Join-Path $HOME '.t3' }\n  $p = Join-Path $t3Home 'userdata\\settings.json'\n  New-Item -ItemType Directory -Force -Path (Split-Path $p) | Out-Null\n  $raw = if (Test-Path $p) { Get-Content -Raw -Encoding UTF8 $p } else { '' }\n  $data = if ($raw -and $raw.Trim()) { $raw | ConvertFrom-Json } else { [pscustomobject]@{} }\n  if (-not $data.PSObject.Properties['providerInstances'] -or $null -eq $data.providerInstances) { $data | Add-Member -Force -NotePropertyName providerInstances -NotePropertyValue ([pscustomobject]@{}) }\n  $reina = [pscustomobject]@{ driver = 'acpRegistry'; displayName = 'Reina'; enabled = $true; config = [pscustomobject]@{ source = 'local'; commandPath = 'reina'; commandArgs = @('acp') } }\n  $data.providerInstances | Add-Member -Force -NotePropertyName acpRegistry_reina -NotePropertyValue $reina\n  $tmp = \"$p.tmp\"\n  [System.IO.File]::WriteAllText($tmp, (($data | ConvertTo-Json -Depth 10) + \"`n\"), (New-Object System.Text.UTF8Encoding $false))\n  Move-Item -Force $tmp $p\n  Write-Host \"Configured Reina ACP in $p\"\n  if (-not (Get-Command reina -ErrorAction SilentlyContinue)) { Write-Host 'Note: enable the reina CLI in Reina -> Settings -> General -> Command line.' }\n}"
       },
       "url": "https://t3.codes/download"
+    }
+  ],
+  "checks": [
+    {
+      "id": "reina-cli",
+      "label": "Reina 命令行 (reina)",
+      "description": "T3 Code 通过 `reina acp` 启动 Reina 会话桥接。",
+      "type": "command",
+      "command": "reina",
+      "okText": "已在 PATH 中找到 reina",
+      "missingText": "未在 PATH 找到 reina（可在 Reina 设置 → 通用 → 命令行开启；macOS 也会回退到 Reina.app 内置路径）"
+    },
+    {
+      "id": "reina-acp",
+      "label": "Reina ACP 接入配置",
+      "description": "检查 T3 Code 设置中的 providerInstances.acpRegistry_reina。",
+      "type": "json_key",
+      "path": "~/.t3/userdata/settings.json",
+      "envDir": {
+        "var": "T3CODE_HOME",
+        "subpath": "userdata/settings.json"
+      },
+      "key": "providerInstances.acpRegistry_reina.enabled",
+      "equals": true,
+      "okText": "已写入 ~/.t3/userdata/settings.json 并启用（热加载无需重启 T3 Code）",
+      "missingText": "尚未配置 — 点击下方「写入 Reina ACP 配置」一键完成"
+    }
+  ],
+  "actions": [
+    {
+      "id": "configure-acp",
+      "label": "写入 Reina ACP 配置",
+      "description": "自动检测本机 reina 路径并将 Reina 注册到 ~/.t3/userdata/settings.json，保留其他 provider 配置，T3 Code 热加载无需重启。",
+      "buttonLabel": "一键配置",
+      "variant": "primary",
+      "icon": "plugin",
+      "satisfiesCheck": "reina-acp",
+      "run": {
+        "macos": "run_node() {\n  if command -v node >/dev/null 2>&1; then\n    node \"$@\"\n  elif [ -x \"/Applications/Reina.app/Contents/MacOS/Reina\" ]; then\n    ELECTRON_RUN_AS_NODE=1 \"/Applications/Reina.app/Contents/MacOS/Reina\" \"$@\"\n  else\n    echo \"Node.js not found. Please install Node.js or Reina.app.\" >&2\n    return 1\n  fi\n}\nrun_node -e 'const fs=require(\"fs\"),os=require(\"os\"),path=require(\"path\");const p=path.join(process.env.T3CODE_HOME||path.join(os.homedir(),\".t3\"),\"userdata\",\"settings.json\");fs.mkdirSync(path.dirname(p),{recursive:true});const raw=fs.existsSync(p)?fs.readFileSync(p,\"utf8\").trim():\"\";const data=raw?JSON.parse(raw):{};const app=\"/Applications/Reina.app/Contents/Resources/bin/reina\";const onPath=(process.env.PATH||\"\").split(\":\").some((d)=>{if(!d)return false;try{return fs.statSync(path.join(d,\"reina\")).isFile();}catch{return false;}});const cmd=onPath?\"reina\":(fs.existsSync(app)?app:\"reina\");data.providerInstances={...(data.providerInstances||{}),acpRegistry_reina:{driver:\"acpRegistry\",displayName:\"Reina\",enabled:true,config:{source:\"local\",commandPath:cmd,commandArgs:[\"acp\"]}}};const tmp=p+\".tmp\";fs.writeFileSync(tmp,JSON.stringify(data,null,2)+\"\\n\",\"utf8\");fs.renameSync(tmp,p);console.log(\"Configured Reina ACP in \"+p);console.log(\"commandPath: \"+cmd);if(!onPath&&cmd===\"reina\")console.log(\"Note: enable the reina CLI in Reina -> Settings -> General -> Command line.\");'",
+        "linux": "node -e 'const fs=require(\"fs\"),os=require(\"os\"),path=require(\"path\");const p=path.join(process.env.T3CODE_HOME||path.join(os.homedir(),\".t3\"),\"userdata\",\"settings.json\");fs.mkdirSync(path.dirname(p),{recursive:true});const raw=fs.existsSync(p)?fs.readFileSync(p,\"utf8\").trim():\"\";const data=raw?JSON.parse(raw):{};const onPath=(process.env.PATH||\"\").split(\":\").some((d)=>{if(!d)return false;try{return fs.statSync(path.join(d,\"reina\")).isFile();}catch{return false;}});data.providerInstances={...(data.providerInstances||{}),acpRegistry_reina:{driver:\"acpRegistry\",displayName:\"Reina\",enabled:true,config:{source:\"local\",commandPath:\"reina\",commandArgs:[\"acp\"]}}};const tmp=p+\".tmp\";fs.writeFileSync(tmp,JSON.stringify(data,null,2)+\"\\n\",\"utf8\");fs.renameSync(tmp,p);console.log(\"Configured Reina ACP in \"+p);if(!onPath)console.log(\"Note: enable the reina CLI in Reina -> Settings -> General -> Command line.\");'",
+        "windows": "$t3Home = if ($env:T3CODE_HOME) { $env:T3CODE_HOME } else { Join-Path $HOME '.t3' }\n$p = Join-Path $t3Home 'userdata\\settings.json'\nNew-Item -ItemType Directory -Force -Path (Split-Path $p) | Out-Null\n$raw = if (Test-Path $p) { Get-Content -Raw -Encoding UTF8 $p } else { '' }\n$data = if ($raw -and $raw.Trim()) { $raw | ConvertFrom-Json } else { [pscustomobject]@{} }\nif (-not $data.PSObject.Properties['providerInstances'] -or $null -eq $data.providerInstances) { $data | Add-Member -Force -NotePropertyName providerInstances -NotePropertyValue ([pscustomobject]@{}) }\n$reina = [pscustomobject]@{ driver = 'acpRegistry'; displayName = 'Reina'; enabled = $true; config = [pscustomobject]@{ source = 'local'; commandPath = 'reina'; commandArgs = @('acp') } }\n$data.providerInstances | Add-Member -Force -NotePropertyName acpRegistry_reina -NotePropertyValue $reina\n$tmp = \"$p.tmp\"\n[System.IO.File]::WriteAllText($tmp, (($data | ConvertTo-Json -Depth 10) + \"`n\"), (New-Object System.Text.UTF8Encoding $false))\nMove-Item -Force $tmp $p\nWrite-Host \"Configured Reina ACP in $p\"\nif (-not (Get-Command reina -ErrorAction SilentlyContinue)) { Write-Host 'Note: enable the reina CLI in Reina -> Settings -> General -> Command line.' }"
+      }
+    },
+    {
+      "id": "remote-setup",
+      "label": "开启后台服务与手机远程接入",
+      "description": "运行 t3 up 配置后台常驻服务，按需选择本机/局域网、Tailscale 或 T3 Connect 公网远程访问。",
+      "buttonLabel": "配置远程",
+      "variant": "secondary",
+      "icon": "phone",
+      "requires": [
+        "t3"
+      ],
+      "run": {
+        "macos": "export PATH=\"$HOME/.local/bin:$PATH\"\nt3 up",
+        "linux": "export PATH=\"$HOME/.local/bin:$PATH\"\nt3 up",
+        "windows": "$env:PATH = [Environment]::GetEnvironmentVariable('Path', 'User') + ';' + [Environment]::GetEnvironmentVariable('Path', 'Machine')\nt3 up"
+      }
+    },
+    {
+      "id": "pair-mobile",
+      "label": "生成手机扫码配对码",
+      "description": "运行 t3 pair 在终端显示配对二维码与链接，使用手机 T3 Code App 扫码即可直连本机并续接 Reina 会话。",
+      "buttonLabel": "扫码配对",
+      "variant": "secondary",
+      "icon": "terminal",
+      "requires": [
+        "t3"
+      ],
+      "run": {
+        "macos": "export PATH=\"$HOME/.local/bin:$PATH\"\nt3 pair",
+        "linux": "export PATH=\"$HOME/.local/bin:$PATH\"\nt3 pair",
+        "windows": "$env:PATH = [Environment]::GetEnvironmentVariable('Path', 'User') + ';' + [Environment]::GetEnvironmentVariable('Path', 'Machine')\nt3 pair"
+      }
+    },
+    {
+      "id": "check-status",
+      "label": "查看 T3 Code 服务状态",
+      "description": "运行 t3 status 检查后台服务运行状态、监听端口以及远程接入方式。",
+      "buttonLabel": "查看状态",
+      "variant": "secondary",
+      "icon": "refresh",
+      "requires": [
+        "t3"
+      ],
+      "run": {
+        "macos": "export PATH=\"$HOME/.local/bin:$PATH\"\nt3 status",
+        "linux": "export PATH=\"$HOME/.local/bin:$PATH\"\nt3 status",
+        "windows": "$env:PATH = [Environment]::GetEnvironmentVariable('Path', 'User') + ';' + [Environment]::GetEnvironmentVariable('Path', 'Machine')\nt3 status"
+      }
+    },
+    {
+      "id": "open-web",
+      "label": "打开 T3 Code Web 版",
+      "description": "在浏览器中打开 app.t3.codes，连接已开启远程服务的本机 Reina。",
+      "buttonLabel": "打开网页",
+      "variant": "secondary",
+      "icon": "link",
+      "url": "https://app.t3.codes"
+    },
+    {
+      "id": "remove-acp",
+      "label": "移除 Reina ACP 配置",
+      "description": "从 T3 Code 设置中安全移除 acpRegistry_reina，不影响 T3 Code 的其他 provider 或历史会话。",
+      "buttonLabel": "移除配置",
+      "variant": "danger",
+      "icon": "trash",
+      "run": {
+        "macos": "run_node() {\n  if command -v node >/dev/null 2>&1; then\n    node \"$@\"\n  elif [ -x \"/Applications/Reina.app/Contents/MacOS/Reina\" ]; then\n    ELECTRON_RUN_AS_NODE=1 \"/Applications/Reina.app/Contents/MacOS/Reina\" \"$@\"\n  else\n    echo \"Node.js not found.\" >&2\n    return 1\n  fi\n}\nrun_node -e 'const fs=require(\"fs\"),os=require(\"os\"),path=require(\"path\");const p=path.join(process.env.T3CODE_HOME||path.join(os.homedir(),\".t3\"),\"userdata\",\"settings.json\");if(!fs.existsSync(p)){console.log(\"Nothing to remove: \"+p+\" does not exist.\");process.exit(0);}const data=JSON.parse(fs.readFileSync(p,\"utf8\").trim()||\"{}\");if(data.providerInstances&&\"acpRegistry_reina\" in data.providerInstances){delete data.providerInstances.acpRegistry_reina;const tmp=p+\".tmp\";fs.writeFileSync(tmp,JSON.stringify(data,null,2)+\"\\n\",\"utf8\");fs.renameSync(tmp,p);console.log(\"Removed acpRegistry_reina from \"+p);}else{console.log(\"acpRegistry_reina is not configured in \"+p);}'",
+        "linux": "node -e 'const fs=require(\"fs\"),os=require(\"os\"),path=require(\"path\");const p=path.join(process.env.T3CODE_HOME||path.join(os.homedir(),\".t3\"),\"userdata\",\"settings.json\");if(!fs.existsSync(p)){console.log(\"Nothing to remove: \"+p+\" does not exist.\");process.exit(0);}const data=JSON.parse(fs.readFileSync(p,\"utf8\").trim()||\"{}\");if(data.providerInstances&&\"acpRegistry_reina\" in data.providerInstances){delete data.providerInstances.acpRegistry_reina;const tmp=p+\".tmp\";fs.writeFileSync(tmp,JSON.stringify(data,null,2)+\"\\n\",\"utf8\");fs.renameSync(tmp,p);console.log(\"Removed acpRegistry_reina from \"+p);}else{console.log(\"acpRegistry_reina is not configured in \"+p);}'",
+        "windows": "$t3Home = if ($env:T3CODE_HOME) { $env:T3CODE_HOME } else { Join-Path $HOME '.t3' }\n$p = Join-Path $t3Home 'userdata\\settings.json'\nif (-not (Test-Path $p)) { Write-Host \"Nothing to remove: $p does not exist.\"; exit 0 }\n$data = Get-Content -Raw -Encoding UTF8 $p | ConvertFrom-Json\nif ($data.PSObject.Properties['providerInstances'] -and $data.providerInstances.PSObject.Properties['acpRegistry_reina']) {\n  $data.providerInstances.PSObject.Properties.Remove('acpRegistry_reina')\n  $tmp = \"$p.tmp\"\n  [System.IO.File]::WriteAllText($tmp, (($data | ConvertTo-Json -Depth 10) + \"`n\"), (New-Object System.Text.UTF8Encoding $false))\n  Move-Item -Force $tmp $p\n  Write-Host \"Removed acpRegistry_reina from $p\"\n} else {\n  Write-Host \"acpRegistry_reina is not configured in $p\"\n}"
+      }
     }
   ]
 }
