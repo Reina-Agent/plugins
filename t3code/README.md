@@ -56,6 +56,7 @@ Connects [Reina](https://github.com/Reina-Agent/Reina) to [T3 Code](https://t3.c
 
 ## 声明与许可 / Disclaimer & License
 
-- 本插件为 Reina 社区/官方维护的非官方集成插件，与 T3 Tools, Inc. 无隶属或背书关系。T3 Code 与 T3 Connect 为 T3 Tools, Inc. 的商标。
-- This is an unofficial integration plugin maintained by Reina-Agent and is not affiliated with or endorsed by T3 Tools, Inc. T3 Code and T3 Connect are trademarks of T3 Tools, Inc.
+- `logo.png` 为 T3 Code 官方应用图标（来源：`pingdotgg/t3code` 的 `assets/prod/t3-black-web-apple-touch-180.png`）。/ `logo.png` is T3 Code's official app icon (`assets/prod/t3-black-web-apple-touch-180.png` in `pingdotgg/t3code`).
+- 本插件为 Reina 维护的非官方集成插件，与 T3 Tools, Inc. 无隶属或背书关系。T3 Code、T3 Connect 及其图标为 T3 Tools, Inc. 的商标。
+- This is an unofficial integration plugin maintained by Reina-Agent and is not affiliated with or endorsed by T3 Tools, Inc. T3 Code, T3 Connect, and their logo are trademarks of T3 Tools, Inc.
 - 许可 / License：MIT，见 [LICENSE](LICENSE)。

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "name": "t3code",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "displayName": "T3 Code",
-  "icon": "icon.svg",
+  "icon": "logo.png",
   "description": "把 Reina 接入 T3 Code（桌面 / Web / 手机），导入并续接桌面端会话。点击进入配置页即可一键安装、写入 ACP 配置与开启手机远程接入。 / Connect Reina to T3 Code over ACP to continue desktop sessions on desktop, web, or mobile from a dedicated configuration page.",
   "author": "Reina-Agent",
   "engines": {
