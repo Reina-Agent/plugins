@@ -1,11 +1,20 @@
 ---
 name: t3code
-description: Install T3 Code and configure Reina as a local ACP provider in T3 Code so you can import Reina desktop sessions and continue them from T3 Code (desktop, web, or mobile).
+description: 点右侧「使用」后直接发送：自动检测环境、把 Reina 写入 T3 Code 配置、开启手机/Web 远程服务，并引导导入桌面端会话。 / Click Use and send to auto-configure Reina in T3 Code, set up mobile/remote access, and import desktop sessions.
 ---
 
 # T3 Code Integration for Reina
 
-Use this skill when the user wants to install T3 Code, connect Reina to T3 Code over ACP, import Reina desktop sessions into T3 Code, or troubleshoot the T3 Code ↔ Reina connection.
+Use this skill when the user wants to install T3 Code, connect Reina to T3 Code over ACP, set up mobile/remote access, import Reina desktop sessions into T3 Code, or troubleshoot the T3 Code ↔ Reina connection.
+
+## 0. Default zero-friction onboarding
+
+If the user invokes this skill with no extra instructions or a short prompt (for example just clicking **Use** and hitting send, or saying "开始" / "帮我配置" / "怎么用"):
+
+1. Immediately run step 1 (`--check`) without asking unnecessary questions first.
+2. Summarize what is already ready vs what is missing in the user's language (Reina CLI, T3 Code CLI/app, Reina ACP config in `~/.t3/userdata/settings.json`, background service, and remote/mobile status).
+3. Offer to run the missing steps automatically right away (installing T3 Code if missing, writing `acpRegistry_reina`, and setting up mobile/remote access after letting them choose **T3 Connect** / **Tailscale** / **LAN**).
+4. Once configured, give the short 3-step instructions for importing Reina desktop sessions in T3 Code.
 
 ## 1. Check current environment first
 

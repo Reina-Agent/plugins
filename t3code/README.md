@@ -42,7 +42,9 @@ irm https://t3.codes/install.ps1 | iex
 
 ### 如果已经装过 T3 Code / Already installed T3 Code
 
-在 Reina 对话里直接调用 `$t3code`（例如 `$t3code 帮我配置`），或运行插件自带脚本：
+在 Reina 插件页点开 **T3 Code** → 点 `t3code:t3code` 右侧的 **使用** 按钮直接发送即可自动完成检测、配置与手机远程引导（也可以在对话里输入 `$t3code`），或手工运行插件自带脚本：
+
+Open the **T3 Code** plugin details in Reina and click **Use** next to `t3code:t3code` (then send) to auto-detect, configure Reina ACP, and set up mobile/remote access—or run the bundled script directly:
 
 ```bash
 node ~/.reina/plugins/t3code/skills/t3code/scripts/configure-t3code.mjs
