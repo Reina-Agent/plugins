@@ -83,6 +83,12 @@ When a plugin needs a program the user installs separately, add `.reina-plugin/s
 
 Before installing, Reina shows every command a plugin runs (MCP servers, hooks) and installs it only once the user agrees. Plugins installed from here update by themselves; when the commands they run change, the user reviews the update first.
 
+## 本仓库维护的插件 / Maintained here
+
+| 插件 / Plugin | 做什么 / What it does |
+| --- | --- |
+| [t3code](t3code/) | 一键安装并配置 T3 Code 接入 Reina ACP，续接桌面端会话 / Install T3 Code and connect Reina over ACP to continue desktop sessions |
+
 ## 来自其他项目的插件 / Plugins from other projects
 
 这些插件的技能照搬自原项目，[sync-upstream](.github/workflows/sync-upstream.yml) 每天同步一次。同步只改技能、许可文件和版本号，不改插件运行的命令，所以 Reina 会自动装上。原项目里出现 Reina 不接受的文件时，同步会失败，不会推给用户。

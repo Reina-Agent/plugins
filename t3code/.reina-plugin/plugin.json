@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "name": "t3code",
+  "version": "0.1.0",
+  "displayName": "T3 Code",
+  "icon": "icon.svg",
+  "description": "Install T3 Code and configure Reina as a local ACP provider so you can import desktop sessions and continue them from T3 Code (desktop, web, or mobile).",
+  "author": "Reina-Agent",
+  "engines": {
+    "reina": ">=0.0.34"
+  },
+  "skills": [
+    "skills/t3code/SKILL.md"
+  ]
+}
