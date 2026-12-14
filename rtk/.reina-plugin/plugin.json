@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "rtk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "rtk",
   "icon": "logo.jpg",
   "description": "通过 rtk 运行 shell 命令，命令输出在进入上下文前被压缩，节省 token。需要先安装 rtk。 / Runs shell commands through rtk, which condenses their output before it reaches the model to save tokens. Needs rtk installed.",

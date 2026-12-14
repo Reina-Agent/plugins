@@ -35,6 +35,8 @@ The install script puts `rtk` in `~/.local/bin`. Reina reads your login shell's 
 
 需要 Reina 0.0.41 或更新：从这个版本起，Reina 告诉钩子哪些命令在后台运行，被钩子改写过的服务器命令也照样放到后台。/ Needs Reina 0.0.41 or later, which tells hooks which commands run in the background and keeps a server in the background after a hook rewrites its command.
 
+0.0.40 的命令行不检查版本要求，也不告诉钩子这些，所以钩子自己按 Reina 放到后台的规则（`npm run dev`、`next dev`、`tail -f` 等）识别服务器和 watcher，原样运行。/ The 0.0.40 CLI doesn't check that requirement or tell hooks this, so the hook also recognizes the servers and watchers Reina backgrounds by itself (`npm run dev`, `next dev`, `tail -f` and the like), by Reina's own rules, and runs them as sent.
+
 rtk 的遥测默认关闭，不同意就不发送任何数据（`rtk telemetry status`）。/ rtk's telemetry is off unless you opt in (`rtk telemetry status`).
 
 ## 来源和许可 / Origin and license
