@@ -107,6 +107,7 @@ Before installing, Reina shows every command a plugin runs (MCP servers, hooks) 
 
 | 插件 / Plugin | 做什么 / What it does |
 | --- | --- |
+| [rtk](rtk/) | shell 命令经过 rtk 运行，输出压缩后再进上下文，节省 token / Runs shell commands through rtk, which condenses their output to save tokens |
 | [t3code](t3code/) | 一键安装并配置 T3 Code 接入 Reina ACP，续接桌面端会话 / Install T3 Code and connect Reina over ACP to continue desktop sessions |
 
 ## 来自其他项目的插件 / Plugins from other projects

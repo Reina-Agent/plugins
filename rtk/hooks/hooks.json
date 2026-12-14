@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "preToolUse": [
+      {
+        "matcher": "run_shell",
+        "command": "bash \"${PLUGIN_ROOT}/hooks/rtk-rewrite.sh\""
+      }
+    ]
+  }
+}

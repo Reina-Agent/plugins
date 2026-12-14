@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "tools": [
+    {
+      "command": "rtk",
+      "name": "rtk",
+      "description": "压缩命令输出的命令行代理，本插件的钩子通过它运行 shell 命令。/ The CLI proxy that condenses command output; this plugin's hook runs shell commands through it.",
+      "install": {
+        "macos": "if command -v brew >/dev/null 2>&1; then\n  brew install rtk\nelse\n  curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh\nfi",
+        "linux": "curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh"
+      },
+      "url": "https://github.com/rtk-ai/rtk"
+    }
+  ],
+  "checks": [
+    {
+      "id": "rtk",
+      "label": "rtk",
+      "description": "钩子在 PATH 里找 rtk；找不到时命令照常运行，不压缩。/ The hook looks for rtk on PATH; without it, commands run as they are, uncondensed.",
+      "type": "command",
+      "command": "rtk",
+      "okText": "已在 PATH 中找到 rtk / rtk is on PATH",
+      "missingText": "未找到 rtk，命令输出不会被压缩 / rtk is not on PATH, so output is not condensed"
+    }
+  ],
+  "actions": [
+    {
+      "id": "update-rtk",
+      "label": "更新 rtk / Update rtk",
+      "description": "Homebrew 装的用 brew upgrade 更新，否则重新运行 rtk 的安装脚本。/ Upgrades with Homebrew when rtk came from it, otherwise runs rtk's install script again.",
+      "buttonLabel": "更新 / Update",
+      "variant": "secondary",
+      "icon": "refresh",
+      "requires": [
+        "rtk"
+      ],
+      "run": {
+        "macos": "if command -v brew >/dev/null 2>&1 && brew list --formula rtk >/dev/null 2>&1; then\n  brew upgrade rtk\nelse\n  curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh\nfi",
+        "linux": "curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh"
+      }
+    }
+  ]
+}
