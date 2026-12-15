@@ -4,24 +4,31 @@
 
 Lets the agent use your own Chrome through the [Playwright Extension](https://github.com/microsoft/playwright/tree/main/packages/extension): your signed-in sites, in a "Reina" tab group of its own, in the background without taking over your window.
 
-## 先装这两样 / Install these first
+## 配置 / Setting up
 
-1. **Node.js 20 或更高版本**。插件用 `npx` 运行 Playwright MCP。/ **Node.js 20 or later.** The plugin runs Playwright MCP with `npx`.
+需要 Google Chrome 和 Node.js 20 或更高版本（插件用 `npx` 运行 Playwright MCP）。没有 Node.js 的话，配置页有安装按钮，或者运行 `brew install node`。
 
-   ```bash
-   brew install node
-   ```
+It needs Google Chrome and Node.js 20 or later (the plugin runs Playwright MCP with `npx`). Without Node.js, use the install button on the configuration page, or run `brew install node`.
 
-   没有 Homebrew 的话，从 https://nodejs.org/en/download 下载。/ Without Homebrew, download it from https://nodejs.org/en/download.
+在 Reina 插件页装上插件后，点它配置页上的「连接 Chrome」：
 
-2. **Chrome 里的 Playwright Extension**，从 [Chrome 应用商店](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm)安装。装进你的主配置文件，也就是 `chrome://version` 里「个人资料路径」以 `Default` 结尾的那个。/ **The Playwright Extension in Chrome**, from the [Chrome Web Store](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm). Add it to your main profile: the one whose Profile Path at `chrome://version` ends in `Default`.
+1. 没装扩展的话，Chrome 会打开 [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm) 的商店页。点「添加至 Chrome」，再点「添加扩展程序」。脚本检测到装好就继续。
+2. Chrome 打开扩展的管理页，点令牌旁边的复制按钮。脚本从剪贴板读到令牌，存好，再清空剪贴板。
 
-Reina 里这个插件的配置页有这两样的安装按钮。/ This plugin's configuration page in Reina has a button for each.
+Once the plugin is installed from Reina's Plugins page, click "Connect Chrome" on its configuration page:
+
+1. If the extension is missing, Chrome opens the [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm) in the Web Store. Click Add to Chrome, then Add extension; the script goes on once it sees the extension.
+2. Chrome opens the extension's manage page. Click the copy button next to the token; the script reads it from the clipboard, saves it and clears the clipboard.
+
+之后 Agent 连你的 Chrome 不用确认，每次从一个空白标签页开始。扩展要装在 Chrome 的默认配置文件里，也就是 `chrome://version` 里「个人资料路径」以 `Default` 结尾的那个，插件只连这个配置文件。
+
+From then on the agent connects to your Chrome without asking and starts with a blank tab each time. The extension must be in Chrome's Default profile, the one whose Profile Path at `chrome://version` ends in `Default`: that's the profile the plugin connects to.
 
 ## 怎么用 / How it works
 
-- 默认情况下，Agent 第一次用浏览器时，Chrome 会打开扩展的连接页。你在那里同意连接，并选它能控制什么：一个标签组、几个标签页，或者都不选（它就开一个新的空白标签页）。连接页等你两分钟。保存了令牌就不弹这个页面，见下文。/ By default, the first time the agent uses the browser, Chrome opens the extension's connect page. Approve there and pick what it may control: a tab group, some tabs, or nothing (it then opens a new blank tab). The page waits two minutes for you. With a saved token there is no such page; see below.
+- 默认情况下，Agent 第一次用浏览器时，Chrome 会打开扩展的连接页。你在那里同意连接，并选它能控制什么：一个标签组、几个标签页，或者都不选（它就开一个新的空白标签页）。连接页等你两分钟。点过「连接 Chrome」就不弹这个页面。/ By default, the first time the agent uses the browser, Chrome opens the extension's connect page. Approve there and pick what it may control: a tab group, some tabs, or nothing (it then opens a new blank tab). The page waits two minutes for you. After Connect Chrome there is no such page.
 - Agent 只能碰它自己的标签页：你选给它的、它自己开的、你拖进「Reina」标签组的。点扩展图标可以看到连着的客户端，随时断开。/ The agent reaches only its own tabs: the ones you picked, the ones it opens and the ones you drag into the "Reina" group. Click the extension's icon to see connected clients and disconnect them.
+- 标签组只是它平时操作的范围，不是安全边界。扩展自己的提示说，同意连接等于把整个浏览器交给它，包括登录状态、Cookie 和其他标签页的内容。/ The tab group is the scope it works in, not a security boundary: as the extension itself warns, a connection exposes the whole browser, including signed-in sessions, cookies and the content of other tabs.
 - 它开的标签页在后台，不会切走你正在用的窗口。断开后标签组变灰、保留，方便你回看。/ Tabs it opens stay in the background, so it doesn't pull you away from your window. When it disconnects, the group turns gray and stays, so you can look back at what it did.
 - 插件带的技能要求 Agent 在自己开的标签页里打开网页；你分享的标签页，只有你让它在那个页面上操作时才动。/ The plugin's skill tells the agent to open pages in tabs of its own, and to act in a tab you shared only when you ask it to work in that page.
 - 技能还要求 Agent 在发消息、付款、删除、上传下载、改设置之前先问你，也不替你输入密码和验证码。/ It also tells the agent to ask before it sends, pays, deletes, uploads or downloads, or changes settings, and never to type passwords or codes for you.
@@ -39,15 +46,11 @@ Reina 里这个插件的配置页有这两样的安装按钮。/ This plugin's c
 
 快照和截图存在 MCP 服务器工作目录下的 `.playwright-mcp` 文件夹里，工具结果里有完整路径。/ Snapshots and screenshots go into a `.playwright-mcp` folder in the MCP server's working folder; tool results give the full path.
 
-## 不想每次都确认连接 / Skipping the connect page
+## 令牌 / The token
 
-点扩展图标打开管理页，上面有 `PLAYWRIGHT_MCP_EXTENSION_TOKEN`。在 Reina 里这个插件的配置页点「保存令牌」，在弹出的终端里粘贴它。之后 Agent 连你的 Chrome 不再弹确认页，每次从一个空白标签页开始。令牌存在 `~/.reina/playwright-extension/token`，只有你的账号能读；「删除令牌」可以撤销。
+「连接 Chrome」把扩展的令牌存在 `~/.reina/playwright-extension/token`，只有你的账号能读。有了它，本机任何能读这个文件的程序都能不经确认地控制你的浏览器。不想这样的话，点配置页的「删除令牌」，之后每次连接都在 Chrome 里点同意。令牌泄露了，就在扩展管理页换一个新的，再点一次「连接 Chrome」。
 
-Click the extension's icon to open its manage page, which shows a `PLAYWRIGHT_MCP_EXTENSION_TOKEN`. On this plugin's configuration page in Reina, click "Save the token" and paste it in the terminal that opens. From then on the agent connects to your Chrome without the connect page and starts with a blank tab. The token is stored in `~/.reina/playwright-extension/token`, readable only by your account; "Remove the token" undoes it.
-
-有了令牌，本机任何能读这个文件的程序都能不经确认地控制你的浏览器，所以只在你信任本机程序时保存。令牌泄露了，就在扩展管理页换一个新的，再保存一次。
-
-With the token, any program on this computer that can read the file can control your browser without asking, so save it only if you trust the programs here. If it leaks, rotate it on the extension's manage page and save the new one.
+"Connect Chrome" saves the extension's token in `~/.reina/playwright-extension/token`, readable only by your account. With it, any program on this computer that can read the file can control your browser without asking. If you'd rather not, click "Remove the token" on the configuration page and approve each connection in Chrome instead. If the token leaks, rotate it on the extension's manage page and click Connect Chrome again.
 
 ## 来源和许可 / Origin and license
 

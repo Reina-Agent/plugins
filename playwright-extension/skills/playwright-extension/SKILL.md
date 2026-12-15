@@ -15,8 +15,8 @@ cookies and signed-in accounts, so what you do there, you do as them.
   Before that first call, tell them in one line to switch to Chrome and approve. The call waits up to two minutes.
 - With a token saved on this plugin's page in Reina, you connect without asking and start with one blank tab.
 - If it times out or can't find the extension, ask whether Chrome is open and whether the Playwright Extension is
-  installed in their main profile (the one whose path at `chrome://version` ends in `Default`). Reina's page for this
-  plugin links to the extension. Don't retry in a loop.
+  installed in their main profile (the one whose path at `chrome://version` ends in `Default`). The "Connect Chrome"
+  button on this plugin's page in Reina installs it and saves its token. Don't retry in a loop.
 - You reach only your own tabs: the ones they picked, the ones you open, and the ones they drag into the "Reina" tab
   group. To see another tab, ask them to drag it into the group; don't look for a way around this.
 - Tabs you open stay in the background, where Chrome slows timers. Wait for content with `browser_wait_for`, not with
