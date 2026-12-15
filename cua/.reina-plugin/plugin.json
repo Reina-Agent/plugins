@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "cua",
-  "version": "0.76.0",
+  "version": "0.76.4",
   "displayName": "Cua Driver",
   "icon": "logo.png",
   "description": "Lets the agent see and use the apps on this computer (macOS, Windows, Linux) through Cua Driver, in the background, without taking over your mouse. Needs Cua Driver installed.",
