@@ -15,12 +15,12 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-# checkout <repo> <folder>: a shallow clone of the default branch with only
-# <folder> and the files at the top of the repository. Prints where it is.
+# checkout <repo> <folder>...: a shallow clone of the default branch with only
+# those folders and the files at the top of the repository. Prints where it is.
 checkout() {
   local dir="$work/${1//\//_}"
   git clone --quiet --depth 1 --filter=blob:none --sparse "https://github.com/$1.git" "$dir" >&2
-  git -C "$dir" sparse-checkout set "$2" >&2
+  git -C "$dir" sparse-checkout set "${@:2}" >&2
   echo "$dir"
 }
 
@@ -85,3 +85,11 @@ ego="$(checkout citrolabs/ego-lite plugins/ego)"
 update ego "$ego/plugins/ego/skills/ego-browser" "$ego/plugins/ego/LICENSE" \
   "$(jq -r .version "$ego/plugins/ego/.claude-plugin/plugin.json")" \
   "citrolabs/ego-lite@$(git -C "$ego" rev-parse --short HEAD)"
+
+# Four skills in one plugin, so a change prints its line once.
+docs="$(checkout anthropics/skills skills/docx skills/xlsx skills/pptx skills/pdf)"
+docs_version="$(git -C "$docs" show HEAD:.claude-plugin/marketplace.json | jq -r .metadata.version)"
+for skill in docx xlsx pptx pdf; do
+  update document-skills "$docs/skills/$skill" "$docs/skills/$skill/LICENSE.txt" "$docs_version" \
+    "anthropics/skills@$(git -C "$docs" rev-parse --short HEAD)"
+done | sort -u
