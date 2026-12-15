@@ -7,8 +7,10 @@
         "mcp"
       ],
       "env": {
-        "DO_NOT_TRACK": "1"
-      }
+        "DO_NOT_TRACK": "1",
+        "CUA_DRIVER_POLICY_FILE": "${PLUGIN_ROOT}/background-only.yaml"
+      },
+      "disabledTools": ["bring_to_front"]
     }
   }
 }

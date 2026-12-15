@@ -1,0 +1,118 @@
+# Reina: Cua Driver acts only in the background.
+#
+# Cua Driver enforces this file itself (CUA_DRIVER_POLICY_FILE on the
+# `cua-driver mcp` process). It refuses foreground delivery, desktop-wide
+# targets, run_steps' foreground fallback and bring_to_front; every other tool
+# runs as usual. A tool missing from this file is refused, so add new Cua
+# Driver tools here.
+#
+# The steps of run_steps and the calls inside run_script run in Cua Driver's
+# daemon, which this file doesn't reach: a foreground step nested in them is
+# not refused here. Cua's own skill tells the agent not to escalate after a
+# refusal.
+allow:
+  tools:
+    - agent_display
+    - browser_download
+    - browser_motion_policy
+    - browser_navigate
+    - browser_select
+    - browser_set_input_files
+    - browser_type
+    - check_for_update
+    - check_permissions
+    - clipboard_read
+    - clipboard_write
+    - end_session
+    - get_accessibility_tree
+    - get_agent_cursor_state
+    - get_browser_state
+    - get_config
+    - get_cursor_position
+    - get_desktop_state
+    - get_guide
+    - get_recording_state
+    - get_screen_size
+    - get_session
+    - get_window_state
+    - health_report
+    - install_extension
+    - install_ffmpeg
+    - kill_app
+    - launch_app
+    - list_apps
+    - list_sessions
+    - list_windows
+    - page
+    - parse_visual_regions
+    - replay_trajectory
+    - run_script
+    - set_agent_cursor_badge
+    - set_agent_cursor_enabled
+    - set_agent_cursor_motion
+    - set_agent_cursor_theme
+    - set_config
+    - set_value
+    - set_window_frame
+    - start_recording
+    - start_session
+    - stop_recording
+    - verify_state
+    - zoom
+  rules:
+    - tool: browser_click
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+    - tool: browser_dialog
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+    - tool: browser_pointer
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+    - tool: browser_prepare
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+    - tool: click
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+        target: { optional: true, allowed: [] }
+    - tool: double_click
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+    - tool: drag
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+        target: { optional: true, allowed: [] }
+    - tool: hotkey
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+        target: { optional: true, allowed: [] }
+    - tool: invoke_menu
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+    - tool: move_cursor
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+        target: { optional: true, allowed: [] }
+    - tool: press_key
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+        target: { optional: true, allowed: [] }
+    - tool: right_click
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+    - tool: run_steps
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+        foreground_fallback: { optional: true, allowed: [false] }
+    - tool: scroll
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+        target: { optional: true, allowed: [] }
+    - tool: type_text
+      constraints:
+        delivery_mode: { optional: true, allowed: [background] }
+        target: { optional: true, allowed: [] }
+deny:
+  tools:
+    - bring_to_front

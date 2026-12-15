@@ -30,10 +30,23 @@ Linux：运行上面 macOS 的安装命令，再在桌面会话里保持 `cua-dr
 
 - MCP 服务器 `cua-driver mcp`，安装时由你确认。/ The MCP server `cua-driver mcp`, which you approve when installing.
 - Cua 自己的技能 `cua-driver`，原样照搬。/ Cua's own `cua-driver` skill, unchanged.
+- [background-only.yaml](background-only.yaml)：让 Cua Driver 只在后台操作的策略，见下文。/ [background-only.yaml](background-only.yaml): the policy that keeps Cua Driver in the background; see below.
 
 Reina 启动的 MCP 进程带 `DO_NOT_TRACK=1`，它自己不发遥测。macOS 上它把请求转给 CuaDriver 应用，应用的遥测用 `cua-driver telemetry disable` 关闭。
 
 The MCP process Reina starts has `DO_NOT_TRACK=1`, so it sends no telemetry itself. On macOS it hands requests to the CuaDriver app; `cua-driver telemetry disable` turns that app's telemetry off.
+
+## 只在后台操作 / Background only
+
+Cua Driver 默认就在后台操作，但 Agent 可以要求前台操作：把窗口提到最前（`bring_to_front`）、`delivery_mode: "foreground"`、整个桌面的输入、`run_steps` 的 `foreground_fallback`。这些会切走你的焦点，还可能移动你的鼠标。插件用 [background-only.yaml](background-only.yaml) 把它们关掉：Reina 启动的 `cua-driver mcp` 带着 `CUA_DRIVER_POLICY_FILE`，由 Cua Driver 自己拒绝这些调用；`bring_to_front` 也从 Agent 的工具列表里拿掉了。只影响 Reina，别的程序用 Cua Driver 不受影响。
+
+Cua Driver works in the background by default, but the agent can ask for the foreground: bringing a window to the front (`bring_to_front`), `delivery_mode: "foreground"`, desktop-wide input, or run_steps' `foreground_fallback`. Those take your focus and may move your pointer. The plugin turns them off with [background-only.yaml](background-only.yaml): the `cua-driver mcp` that Reina starts has `CUA_DRIVER_POLICY_FILE`, so Cua Driver itself refuses those calls, and `bring_to_front` is out of the agent's tool list. Only Reina is affected; other programs using Cua Driver are not.
+
+限制 / Limits:
+
+- `run_steps` 的步骤和 `run_script` 里的调用在 Cua Driver 的后台服务里执行，这个文件管不到那里，所以嵌套在里面的前台操作不会被拒绝。Cua 的技能要求 Agent 被拒绝后不要换个办法绕过去。/ The steps of `run_steps` and the calls inside `run_script` run in Cua Driver's daemon, which this file doesn't reach, so a foreground action nested there isn't refused. Cua's skill tells the agent not to work around a refusal.
+- Electron、LibreOffice 等不接受后台输入的应用，有些操作会做不了。这时 Agent 会告诉你被拒绝了。/ Some actions in apps that ignore background input (Electron, LibreOffice and others) can't be done; the agent then tells you it was refused.
+- 文件里没列的工具会被拒绝。Cua Driver 加了新工具，要在这里补上。/ A tool the file doesn't list is refused, so new Cua Driver tools need adding here.
 
 ## 更新 / Updates
 
