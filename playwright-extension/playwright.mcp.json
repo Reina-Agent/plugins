@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "browser": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.87",
+        "--extension",
+        "--background",
+        "--session-name",
+        "Reina",
+        "--cdp-timeout",
+        "120000",
+        "--file-paths",
+        "absolute"
+      ],
+      "timeoutMs": 150000,
+      "disabledTools": ["browser_run_code_unsafe"]
+    }
+  }
+}

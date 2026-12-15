@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "name": "playwright-extension",
+  "version": "0.1.0",
+  "displayName": "Playwright Extension",
+  "icon": "logo.png",
+  "description": "通过 Playwright Extension 操作你自己的 Chrome：用你已登录的网站，在单独的标签组里后台操作。需要 Node.js 和 Chrome 里的 Playwright Extension。 / Lets the agent use your own Chrome through the Playwright Extension: your signed-in sites, in a tab group of its own, in the background. Needs Node.js and the Playwright Extension in Chrome.",
+  "author": "Reina-Agent",
+  "engines": {
+    "reina": ">=0.0.36"
+  },
+  "skills": ["skills/playwright-extension/SKILL.md"],
+  "mcpServers": ["playwright.mcp.json"]
+}

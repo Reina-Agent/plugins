@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "tools": [
+    {
+      "command": "npx",
+      "name": "Node.js",
+      "description": "插件用 npx 运行 Playwright MCP，需要 Node.js 20 或更高版本。/ The plugin runs Playwright MCP with npx, which needs Node.js 20 or later.",
+      "install": {
+        "macos": "if command -v brew >/dev/null 2>&1; then\n  brew install node\nelse\n  open https://nodejs.org/en/download\nfi"
+      },
+      "url": "https://nodejs.org/en/download"
+    }
+  ],
+  "actions": [
+    {
+      "id": "install-extension",
+      "label": "安装 Playwright Extension / Install the Playwright Extension",
+      "description": "在 Chrome 应用商店打开扩展，装进主配置文件（chrome://version 里路径以 Default 结尾的那个）。/ Opens the extension in the Chrome Web Store; add it to your main profile (its path at chrome://version ends in Default).",
+      "buttonLabel": "打开商店 / Open store",
+      "variant": "primary",
+      "icon": "link",
+      "url": "https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm"
+    }
+  ]
+}
