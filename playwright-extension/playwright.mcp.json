@@ -2,8 +2,10 @@
   "schemaVersion": 1,
   "mcpServers": {
     "browser": {
-      "command": "npx",
+      "command": "sh",
       "args": [
+        "${PLUGIN_ROOT}/run.sh",
+        "npx",
         "-y",
         "@playwright/mcp@0.0.87",
         "--extension",

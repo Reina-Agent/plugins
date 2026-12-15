@@ -10,9 +10,10 @@ cookies and signed-in accounts, so what you do there, you do as them.
 
 ## Connecting
 
-- The first browser call opens the extension's connect page in Chrome. The person approves there and picks what you
-  may control: a tab group, some tabs, or nothing, in which case you get a new blank tab. Before that first call, tell
-  them in one line to switch to Chrome and approve. The call waits up to two minutes.
+- Without a saved token, the first browser call opens the extension's connect page in Chrome. The person approves
+  there and picks what you may control: a tab group, some tabs, or nothing, in which case you get a new blank tab.
+  Before that first call, tell them in one line to switch to Chrome and approve. The call waits up to two minutes.
+- With a token saved on this plugin's page in Reina, you connect without asking and start with one blank tab.
 - If it times out or can't find the extension, ask whether Chrome is open and whether the Playwright Extension is
   installed in their main profile (the one whose path at `chrome://version` ends in `Default`). Reina's page for this
   plugin links to the extension. Don't retry in a loop.
@@ -23,6 +24,10 @@ cookies and signed-in accounts, so what you do there, you do as them.
 
 ## Working
 
+- Open pages in a tab of your own: `browser_tabs` with `action: "new"` and the `url`, or `browser_navigate` in the
+  blank tab you started with. Tabs the person shared are theirs: navigate, type or click in one only when they asked
+  you to work in that page, and never navigate away from it otherwise. Check `browser_tabs` with `action: "list"`
+  first when you aren't sure which tab is current.
 - Read pages with `browser_snapshot`, which gives text and element refs. Take a screenshot only when the layout
   itself matters.
 - Snapshots and screenshots are saved in a `.playwright-mcp` folder; the tool result gives the full path.
