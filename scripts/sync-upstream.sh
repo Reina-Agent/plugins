@@ -86,10 +86,10 @@ update ego "$ego/plugins/ego/skills/ego-browser" "$ego/plugins/ego/LICENSE" \
   "$(jq -r .version "$ego/plugins/ego/.claude-plugin/plugin.json")" \
   "citrolabs/ego-lite@$(git -C "$ego" rev-parse --short HEAD)"
 
-# Four skills in one plugin, so a change prints its line once.
+# One plugin for each of anthropics/skills' document skills.
 docs="$(checkout anthropics/skills skills/docx skills/xlsx skills/pptx skills/pdf)"
 docs_version="$(git -C "$docs" show HEAD:.claude-plugin/marketplace.json | jq -r .metadata.version)"
-for skill in docx xlsx pptx pdf; do
-  update document-skills "$docs/skills/$skill" "$docs/skills/$skill/LICENSE.txt" "$docs_version" \
+for pair in word:docx excel:xlsx ppt:pptx pdf:pdf; do
+  update "${pair%%:*}" "$docs/skills/${pair#*:}" "$docs/skills/${pair#*:}/LICENSE.txt" "$docs_version" \
     "anthropics/skills@$(git -C "$docs" rev-parse --short HEAD)"
-done | sort -u
+done

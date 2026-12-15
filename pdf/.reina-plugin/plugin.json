@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "name": "pdf",
+  "version": "1.0.0",
+  "displayName": "PDF",
+  "icon": "logo.png",
+  "description": "让智能体读取、生成、合并、拆分 PDF，提取文字和表格，填写表单：来自 anthropics/skills 的 pdf 技能。先在配置页点一次安装，把它要的程序和包装好。/ Lets the agent read, create, merge and split PDFs, extract text and tables, and fill in forms, with the pdf skill from anthropics/skills. Click Install on the Configuration page once to set up what it uses.",
+  "author": "Reina-Agent, from anthropics/skills",
+  "engines": {
+    "reina": ">=0.0.36"
+  },
+  "skills": [
+    "skills/pdf-setup/SKILL.md",
+    "skills/pdf/SKILL.md"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "name": "excel",
+  "version": "1.0.0",
+  "displayName": "Excel",
+  "icon": "logo.png",
+  "description": "让智能体创建、读取和修改 Excel 表格（.xlsx、.csv），包括公式、格式和图表：来自 anthropics/skills 的 xlsx 技能。先在配置页点一次安装，把它要的程序和包装好。/ Lets the agent create, read and edit Excel spreadsheets (.xlsx, .csv), including formulas, formatting and charts, with the xlsx skill from anthropics/skills. Click Install on the Configuration page once to set up what it uses.",
+  "author": "Reina-Agent, from anthropics/skills",
+  "engines": {
+    "reina": ">=0.0.36"
+  },
+  "skills": [
+    "skills/xlsx-setup/SKILL.md",
+    "skills/xlsx/SKILL.md"
+  ]
+}

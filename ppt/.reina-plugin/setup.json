@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "tools": [
+    {
+      "command": "node",
+      "name": "Node.js",
+      "description": "pptx 技能用 Node.js 写文件。/ The pptx skill writes files with Node.js.",
+      "install": {
+        "macos": "if command -v brew >/dev/null 2>&1; then\n  brew install node\nelse\n  open https://nodejs.org/en/download\nfi"
+      },
+      "url": "https://nodejs.org/en/download"
+    }
+  ],
+  "checks": [
+    {
+      "id": "ready",
+      "label": "PPT 工具 / PPT tools",
+      "type": "file_exists",
+      "path": "~/.reina/document-skills/ppt.ready",
+      "description": "pptx 技能要的程序和包已装进 ~/.reina/document-skills。/ The programs and packages the pptx skill uses are set up in ~/.reina/document-skills.",
+      "okText": "已装好 / Set up",
+      "missingText": "还没装，点安装 / Not set up yet: click Install"
+    }
+  ],
+  "actions": [
+    {
+      "id": "install",
+      "label": "安装 PPT 工具 / Install PPT tools",
+      "description": "在 ~/.reina/document-skills 装好 pptx 技能要的Python 包和 Node 包，缺 LibreOffice、Poppler 时用 Homebrew 装；再点一次会更新。/ Sets up the Python and Node packages the pptx skill uses in ~/.reina/document-skills, and installs LibreOffice and Poppler with Homebrew when missing. Click again to update.",
+      "buttonLabel": "安装 / Install",
+      "variant": "primary",
+      "icon": "wrench",
+      "requires": [
+        "node"
+      ],
+      "satisfiesCheck": "ready",
+      "run": {
+        "macos": "set -u\nexport PATH=\"/opt/homebrew/bin:/usr/local/bin:${PATH}\"\n# Shared by the word, excel, ppt and pdf plugins.\nroot=\"${HOME}/.reina/document-skills\"\nvenv=\"${root}/venv\"\nnode_dir=\"${root}/node\"\nsay() { printf '\\n%s\\n' \"$*\"; }\nfail() { printf '\\n%s\\n' \"$*\"; exit 1; }\n\n# Python packages go into a venv of their own: Homebrew's Python refuses pip.\nif ! command -v uv >/dev/null 2>&1 && ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then\n  if command -v brew >/dev/null 2>&1; then\n    say \"安装 uv，用它准备 Python…… / Installing uv to set up Python…\"\n    brew install uv || fail \"uv 没装上。/ Couldn't install uv.\"\n  else\n    open https://www.python.org/downloads/\n    fail \"需要 Python 3.10 或更高版本，装好后再点一次。/ Needs Python 3.10 or later; install it and click again.\"\n  fi\nfi\ncommand -v node >/dev/null 2>&1 || fail \"需要 Node.js，装好后再点一次。/ Needs Node.js; install it and click again.\"\n\nmkdir -p \"${root}\" || exit 1\nsay \"准备 Python 环境：${venv} / Setting up Python in ${venv}\"\nif command -v uv >/dev/null 2>&1; then\n  uv venv --seed --allow-existing --python '>=3.10' \"${venv}\" || fail \"Python 环境没建好。/ Couldn't create the Python environment.\"\nelse\n  [ -x \"${venv}/bin/python\" ] || python3 -m venv \"${venv}\" || fail \"Python 环境没建好。/ Couldn't create the Python environment.\"\nfi\npkgs=(defusedxml lxml Pillow python-pptx)\nsay \"安装 Python 包：${pkgs[*]} / Installing Python packages: ${pkgs[*]}\"\nif command -v uv >/dev/null 2>&1; then\n  uv pip install --python \"${venv}/bin/python\" --upgrade \"${pkgs[@]}\"\nelse\n  \"${venv}/bin/python\" -m pip install --upgrade \"${pkgs[@]}\"\nfi || fail \"Python 包没装上。/ Couldn't install the Python packages.\"\n\nsay \"安装 Node 包：pptxgenjs、jszip / Installing Node packages: pptxgenjs, jszip\"\nmkdir -p \"${node_dir}\" || exit 1\nnpm install --prefix \"${node_dir}\" --no-audit --no-fund pptxgenjs jszip || fail \"Node 包没装上。/ Couldn't install the Node packages.\"\n\nneed=()\ncommand -v pdftoppm >/dev/null 2>&1 || need+=(poppler)\nif [ \"${#need[@]}\" -gt 0 ]; then\n  if command -v brew >/dev/null 2>&1; then\n    say \"用 Homebrew 安装 ${need[*]}…… / Installing ${need[*]} with Homebrew…\"\n    brew install \"${need[@]}\" || fail \"${need[*]} 没装上。/ Couldn't install ${need[*]}.\"\n  else\n    say \"没有 Homebrew，请自己装上 ${need[*]}；没有它们，部分功能用不了。/ No Homebrew: install ${need[*]} yourself; some features need them.\"\n  fi\nfi\n\nfind_lo() {\n  for app in \"/Applications/LibreOffice.app\" \"${HOME}/Applications/LibreOffice.app\"; do\n    if [ -x \"${app}/Contents/MacOS/soffice\" ]; then\n      echo \"${app}/Contents/MacOS/soffice\"\n      return 0\n    fi\n  done\n  return 1\n}\nlo=\"$(find_lo)\"\nif [ -z \"${lo}\" ]; then\n  if command -v brew >/dev/null 2>&1; then\n    say \"用 Homebrew 安装 LibreOffice（约 350 MB）…… / Installing LibreOffice with Homebrew (about 350 MB)…\"\n    brew install --cask libreoffice || fail \"LibreOffice 没装上。/ Couldn't install LibreOffice.\"\n    lo=\"$(find_lo)\"\n  else\n    open https://www.libreoffice.org/download/download-libreoffice/\n    fail \"请装上 LibreOffice 再点一次。/ Install LibreOffice and click again.\"\n  fi\nfi\n[ -n \"${lo}\" ] || fail \"找不到 LibreOffice。/ Can't find LibreOffice.\"\n# The skill runs \"soffice\", which LibreOffice for macOS doesn't put on PATH.\nprintf '#!/bin/sh\\nexec \"%s\" \"$@\"\\n' \"${lo}\" > \"${venv}/bin/soffice\" && chmod +x \"${venv}/bin/soffice\" || exit 1\n\nsay \"检查…… / Checking…\"\n\"${venv}/bin/python\" -c 'import defusedxml, lxml, PIL, pptx' \\\n  || fail \"Python 包不全。/ Some Python packages are missing.\"\nNODE_PATH=\"${node_dir}/node_modules\" node -e 'require(\"pptxgenjs\"); require(\"jszip\")' \\\n  || fail \"Node 包不全。/ Some Node packages are missing.\"\n\"${venv}/bin/soffice\" --version || fail \"LibreOffice 运行不了。/ LibreOffice doesn't run.\"\ndate > \"${root}/ppt.ready\"\nsay \"装好了。要删掉的话：rm -rf ~/.reina/document-skills（Word、Excel、PPT、PDF 插件共用）/ Done. To remove it: rm -rf ~/.reina/document-skills (shared by the Word, Excel, PPT and PDF plugins)\"\n"
+      }
+    }
+  ]
+}

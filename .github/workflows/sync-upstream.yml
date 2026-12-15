@@ -1,7 +1,7 @@
 name: Sync upstream plugins
 
 # Copies the skills of the plugins that come from other projects (cua, ego,
-# document-skills) every day. Only skill text and versions change, so Reina
+# word, excel, ppt, pdf) every day. Only skill text and versions change, so Reina
 # installs the result by itself; see scripts/sync-upstream.sh.
 on:
   schedule:

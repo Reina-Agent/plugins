@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "name": "ppt",
+  "version": "1.0.0",
+  "displayName": "PPT",
+  "icon": "logo.png",
+  "description": "让智能体创建、读取和修改 PowerPoint 演示文稿（.pptx），包括模板、主题和备注：来自 anthropics/skills 的 pptx 技能。先在配置页点一次安装，把它要的程序和包装好。/ Lets the agent create, read and edit PowerPoint decks (.pptx), including templates, themes and speaker notes, with the pptx skill from anthropics/skills. Click Install on the Configuration page once to set up what it uses.",
+  "author": "Reina-Agent, from anthropics/skills",
+  "engines": {
+    "reina": ">=0.0.36"
+  },
+  "skills": [
+    "skills/pptx-setup/SKILL.md",
+    "skills/pptx/SKILL.md"
+  ]
+}

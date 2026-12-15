@@ -14,7 +14,7 @@
     {
       "id": "documents",
       "labels": { "en": "Documents", "zh": "文档" },
-      "plugins": ["document-skills"]
+      "plugins": ["word", "excel", "ppt", "pdf"]
     },
     {
       "id": "developer-tools",

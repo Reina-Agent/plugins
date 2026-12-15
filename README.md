@@ -125,5 +125,8 @@ The skills of these plugins come from their own projects, and [sync-upstream](.g
 | 插件 / Plugin | 做什么 / What it does | 原项目 / Project | 许可 / License |
 | --- | --- | --- | --- |
 | [cua](cua/) | 操作这台电脑上的应用 / Uses the apps on this computer | [trycua/cua](https://github.com/trycua/cua) | MIT |
-| [document-skills](document-skills/) | 创建、读取和修改 Word、Excel、PowerPoint 和 PDF 文件 / Creates, reads and edits Word, Excel, PowerPoint and PDF files | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 | [ego](ego/) | 用 ego lite 浏览网页 / Browses with ego lite | [citrolabs/ego-lite](https://github.com/citrolabs/ego-lite) | MIT |
+| [excel](excel/) | 创建、读取和修改 Excel 表格 / Creates, reads and edits Excel spreadsheets | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
+| [pdf](pdf/) | 读取、生成、合并和拆分 PDF，填写表单 / Reads, creates, merges and splits PDFs, and fills in forms | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
+| [ppt](ppt/) | 创建、读取和修改 PowerPoint 演示文稿 / Creates, reads and edits PowerPoint decks | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
+| [word](word/) | 创建、读取和修改 Word 文档 / Creates, reads and edits Word documents | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
