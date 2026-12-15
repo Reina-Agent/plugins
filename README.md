@@ -107,6 +107,7 @@ Before installing, Reina shows every command a plugin runs (MCP servers, hooks) 
 
 | 插件 / Plugin | 做什么 / What it does |
 | --- | --- |
+| [peekaboo](peekaboo/) | 通过 Peekaboo 在后台看见并操作 Mac 上的应用，权限只给 Peekaboo.app / Sees and uses the apps on your Mac in the background through Peekaboo, with the permissions held by Peekaboo.app |
 | [playwright-extension](playwright-extension/) | 通过 Playwright Extension 操作你自己的 Chrome，用你已登录的网站 / Uses your own Chrome, with your signed-in sites, through the Playwright Extension |
 | [rtk](rtk/) | shell 命令经过 rtk 运行，输出压缩后再进上下文，节省 token / Runs shell commands through rtk, which condenses their output to save tokens |
 | [t3code](t3code/) | 一键安装并配置 T3 Code 接入 Reina ACP，续接桌面端会话 / Install T3 Code and connect Reina over ACP to continue desktop sessions |

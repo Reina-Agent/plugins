@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "mac": {
+      "command": "sh",
+      "args": [
+        "${PLUGIN_ROOT}/run.sh"
+      ],
+      "timeoutMs": 120000,
+      "disabledTools": [
+        "agent",
+        "analyze",
+        "browser"
+      ]
+    }
+  }
+}

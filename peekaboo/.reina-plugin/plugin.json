@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "peekaboo",
+  "version": "0.1.0",
+  "displayName": "Peekaboo",
+  "icon": "logo.png",
+  "description": "通过 Peekaboo 看见并操作这台 Mac 上的应用：截图、读界面、点击、输入，都在后台进行，不切走你的窗口、不动你的鼠标。需要 Node.js 22、macOS 15 和 Peekaboo.app（配置页一键安装）。/ Lets the agent see and use the apps on this Mac through Peekaboo: screenshots, reading the UI, clicks and typing, all in the background without taking your window or pointer. Needs Node.js 22, macOS 15 and Peekaboo.app (one click on the configuration page).",
+  "author": "Reina-Agent",
+  "engines": {
+    "reina": ">=0.0.36"
+  },
+  "skills": [
+    "skills/peekaboo/SKILL.md"
+  ],
+  "mcpServers": [
+    "peekaboo.mcp.json"
+  ]
+}

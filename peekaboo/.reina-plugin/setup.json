@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "tools": [
+    {
+      "command": "npx",
+      "name": "Node.js",
+      "description": "插件用 npx 运行 Peekaboo 的 MCP 服务器，需要 Node.js 22 或更高版本。/ The plugin runs Peekaboo's MCP server with npx, which needs Node.js 22 or later.",
+      "install": {
+        "macos": "if command -v brew >/dev/null 2>&1; then\n  brew install node\nelse\n  open https://nodejs.org/en/download\nfi"
+      },
+      "url": "https://nodejs.org/en/download"
+    }
+  ],
+  "actions": [
+    {
+      "id": "install-peekaboo",
+      "label": "安装并授权 Peekaboo / Install Peekaboo",
+      "description": "下载并校验 Peekaboo.app（菜单栏应用），装到 ~/Applications，再引导你只给它屏幕录制和辅助功能权限；Reina 自己不用这些权限。装过的话只检查权限。/ Downloads and verifies Peekaboo.app, installs it in ~/Applications, and walks you through granting it Screen Recording and Accessibility; Reina needs neither.",
+      "buttonLabel": "安装 / Install",
+      "variant": "primary",
+      "icon": "wrench",
+      "satisfiesCheck": "ready",
+      "run": {
+        "macos": "set -u\nversion=4.9.12\nsha=72e618614406a778616fe7c9909c65d07ee1c594de553fd41a772eb522eda246\nteam=FWJYW4S8P8\nsock=\"$HOME/Library/Application Support/Peekaboo/bridge.sock\"\npb() { npx -y \"@steipete/peekaboo@${version}\" \"$@\"; }\n# Prints the required permissions Peekaboo.app lacks; fails while any is missing.\nmissing() {\n  pb permissions status --json --bridge-socket \"${sock}\" 2>/dev/null | node -e '\nlet s = \"\";\nprocess.stdin.on(\"data\", (c) => (s += c)).on(\"end\", () => {\n  let p = [];\n  try { p = JSON.parse(s).data.permissions || []; } catch {}\n  const gone = p.filter((x) => x.isRequired && !x.isGranted).map((x) => x.name);\n  console.log(p.length ? gone.join(\", \") : \"?\");\n  process.exit(p.length && !gone.length ? 0 : 1);\n});'\n}\n\nif [ \"$(sw_vers -productVersion | cut -d. -f1)\" -lt 15 ]; then\n  echo \"Peekaboo 需要 macOS 15 或更高版本。/ Peekaboo needs macOS 15 or later.\"\n  exit 1\nfi\nif ! node -e 'process.exit(Number(process.versions.node.split(\".\")[0]) >= 22 ? 0 : 1)' 2>/dev/null; then\n  echo \"Peekaboo 需要 Node.js 22 或更高版本，装好后再点一次。/ Peekaboo needs Node.js 22 or later; install it and click again.\"\n  exit 1\nfi\n\nif open -Ra Peekaboo 2>/dev/null; then\n  echo \"Peekaboo.app 已安装。/ Peekaboo.app is installed.\"\nelse\n  echo \"下载 Peekaboo.app ${version}（约 45 MB）…… / Downloading Peekaboo.app ${version} (about 45 MB)…\"\n  tmp=$(mktemp -d) || exit 1\n  trap 'rm -rf \"${tmp}\"' EXIT\n  curl -fL --progress-bar -o \"${tmp}/Peekaboo.zip\" \\\n    \"https://github.com/openclaw/Peekaboo/releases/download/v${version}/Peekaboo-${version}.app.zip\" || exit 1\n  if [ \"$(shasum -a 256 \"${tmp}/Peekaboo.zip\" | cut -d' ' -f1)\" != \"${sha}\" ]; then\n    echo \"下载的文件校验不对，没有安装。/ The download's checksum does not match; nothing was installed.\"\n    exit 1\n  fi\n  ditto -x -k \"${tmp}/Peekaboo.zip\" \"${tmp}/x\" || exit 1\n  if ! codesign --verify --deep --strict \"${tmp}/x/Peekaboo.app\" ||\n    ! codesign -dv \"${tmp}/x/Peekaboo.app\" 2>&1 | grep -qx \"TeamIdentifier=${team}\"; then\n    echo \"Peekaboo.app 的签名不对，没有安装。/ Peekaboo.app's signature is wrong; nothing was installed.\"\n    exit 1\n  fi\n  mkdir -p \"$HOME/Applications\"\n  ditto \"${tmp}/x/Peekaboo.app\" \"$HOME/Applications/Peekaboo.app\" || exit 1\n  echo \"已装到 ~/Applications/Peekaboo.app。/ Installed in ~/Applications/Peekaboo.app.\"\nfi\n\necho \"准备 Peekaboo 命令行，第一次要下载约 80 MB…… / Preparing the Peekaboo command line (about 80 MB the first time)…\"\npb --version || exit 1\n\npgrep -xq Peekaboo || open -a Peekaboo\ni=0\nwhile [ ! -S \"${sock}\" ] && [ \"${i}\" -lt 60 ]; do sleep 0.5; i=$((i + 1)); done\n\nif ! missing >/dev/null; then\n  open -a Peekaboo\n  echo\n  echo \"在 Peekaboo 的权限清单里给 Peekaboo 打开「屏幕录制」和「辅助功能」（新版 macOS 叫「设备控制与数据访问」）。\"\n  echo \"「事件合成」可选，打开后 Agent 能在后台按回车和快捷键。清单没出现的话，点菜单栏里的 Peekaboo 图标，选 Permissions…。\"\n  echo \"In Peekaboo's permission checklist, allow Screen Recording and Accessibility (Device Control and Data Access on newer macOS).\"\n  echo \"Event Synthesizing is optional: it lets the agent press Return and shortcuts in the background. No checklist? Click Peekaboo in the menu bar and choose Permissions….\"\n  echo \"macOS 要求重开 Peekaboo 的话，点「退出并重新打开」。/ If macOS asks to reopen Peekaboo, click Quit & Reopen.\"\n  i=0\n  until missing >/dev/null; do\n    if [ \"${i}\" -ge 600 ]; then\n      echo \"还缺：$(missing)。打开后再点一次。/ Still missing: $(missing). Allow them, then click again.\"\n      exit 1\n    fi\n    pgrep -xq Peekaboo || open -g -a Peekaboo\n    sleep 3\n    i=$((i + 3))\n  done\nfi\n\nmkdir -p \"$HOME/.reina/peekaboo\"\ndate > \"$HOME/.reina/peekaboo/ready\"\necho\necho \"好了：Agent 可以通过 Peekaboo 在后台看和操作这台 Mac 上的应用。/ Done: the agent can see and use this Mac's apps in the background through Peekaboo.\""
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "ready",
+      "label": "Peekaboo.app 和权限 / Peekaboo.app and permissions",
+      "description": "Peekaboo.app 替 Agent 截屏和操作界面，权限给的是它。这里是上次检查的结果；在系统设置里关掉权限后，再点一次安装。/ Peekaboo.app captures and operates the UI for the agent and holds the permissions. This shows the last check; after turning a permission off, click Install again.",
+      "type": "file_exists",
+      "path": "~/.reina/peekaboo/ready",
+      "okText": "已安装并授权 / Installed, with permissions",
+      "missingText": "未完成：点「安装并授权 Peekaboo」/ Not set up: click Install Peekaboo"
+    }
+  ]
+}
