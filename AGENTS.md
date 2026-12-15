@@ -29,7 +29,10 @@ Reina-Agent/Reina.
    and check that it changes nothing. The sync copies only skills, the license file and the version: anything that
    changes what a plugin runs (MCP servers, hooks) is a manual change here, which users review before it installs.
 6. **Add a row** to the README's table of plugins from other projects.
-7. **Check it with Reina** before pushing, in a throwaway config so nothing is installed for real:
+7. **Give it a category** in [.reina-plugin/categories.json](.reina-plugin/categories.json): add its name to one
+   category's `plugins`, or add a category (`id` in lowercase letters, digits and hyphens; `labels` in `en` and `zh`).
+   Never put `category` in `plugin.json`: Reina's manifest is strict and would refuse the plugin.
+8. **Check it with Reina** before pushing, in a throwaway config so nothing is installed for real:
 
    ```bash
    REINA_CONFIG_HOME="$(mktemp -d)" reina plugin install ./<plugin> </dev/null
@@ -38,5 +41,5 @@ Reina-Agent/Reina.
    It must print no `Error:` line. A `Note:` that a command isn't installed is expected when the plugin needs a tool
    this machine lacks.
 
-8. **Push to the default branch.** Reina lists the plugin within ten minutes (Refresh on the Plugins page shows it at
+9. **Push to the default branch.** Reina lists the plugin within ten minutes (Refresh on the Plugins page shows it at
    once), and every installed copy updates by itself unless what it runs changed.

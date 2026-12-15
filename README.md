@@ -12,6 +12,10 @@ One folder per plugin, with its manifest at `.reina-plugin/plugin.json`. Once it
 
 完整步骤（许可、图标、同步脚本、发布前检查）见 [AGENTS.md](AGENTS.md)。/ The full steps (license, logo, sync script, checking before you push) are in [AGENTS.md](AGENTS.md).
 
+插件页按分类显示插件。分类写在仓库根目录的 [.reina-plugin/categories.json](.reina-plugin/categories.json)，按其中的顺序显示；新插件记得放进一个分类，没放的显示在「其他」里。分类不写在插件清单里，因为 Reina 的清单不接受多余的字段。旧版 Reina 不读这个文件，照旧显示一个列表。
+
+The Plugins page groups plugins by category. The categories are in [.reina-plugin/categories.json](.reina-plugin/categories.json) at the top of the repository, shown in its order; put a new plugin in one, or it shows under Other. The manifest has no category, since Reina's manifest refuses unknown keys. Older Reina versions don't read the file and show one list as before.
+
 ```text
 web-browser/
   .reina-plugin/plugin.json

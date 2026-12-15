@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "computer-use",
+      "labels": { "en": "Computer use", "zh": "电脑操作" },
+      "plugins": ["cua", "peekaboo"]
+    },
+    {
+      "id": "browser",
+      "labels": { "en": "Browser", "zh": "浏览器" },
+      "plugins": ["playwright-extension", "ego"]
+    },
+    {
+      "id": "documents",
+      "labels": { "en": "Documents", "zh": "文档" },
+      "plugins": ["document-skills"]
+    },
+    {
+      "id": "developer-tools",
+      "labels": { "en": "Developer tools", "zh": "开发工具" },
+      "plugins": ["rtk", "t3code"]
+    }
+  ]
+}
