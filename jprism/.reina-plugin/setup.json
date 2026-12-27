@@ -36,9 +36,9 @@
         "jprism"
       ],
       "run": {
-        "macos": "curl -fsSL https://github.com/7-e1even/jprism/releases/latest/download/install.sh | sh",
-        "linux": "curl -fsSL https://github.com/7-e1even/jprism/releases/latest/download/install.sh | sh",
-        "windows": "irm https://github.com/7-e1even/jprism/releases/latest/download/install.ps1 | iex"
+        "macos": "jprism update",
+        "linux": "jprism update",
+        "windows": "jprism update"
       }
     }
   ]
