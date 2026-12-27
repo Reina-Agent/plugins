@@ -70,7 +70,8 @@ jprism nav show "com.example.web.AuthFilter"
 - **Structured output**: pass `--json` to `jprism index`, `classinfo`, `inspect`, or any `jprism nav` subcommand when scripting or filtering.
 - **Token safety**: use `-l <N>` (`--limit`, default `50`) and `--defined-only` (in `nav find`) to avoid flooding context.
 - **Shell quoting**: always quote targets containing `#`, `*`, `@`, or `()` (e.g. `"com.foo.Bar#baz(String)"`).
-- **Overloaded methods**: if `nav show` / `callers` / `callees` reports ambiguous overloads, copy one of the printed signatures with parameter types.
+- **Overloaded & batched `nav show`**: `jprism nav show "pkg.Cls#method"` automatically decompiles **all overloads** of `method` on `Cls` in one call (narrow with parameter types like `"pkg.Cls#a(Node, String)"` or paste `"pkg.Cls#a(Node, String) -> Properties"` directly from `callers`/`refs`). Pass multiple targets in a single invocation (`jprism nav show "Cls#m1" "Cls#m2"`) and use `"Cls#static"` for static initializers (`<clinit>`).
+- **Bare field refs**: `jprism nav refs` accepts bare field names (`jprism nav refs "secretKey"`) in addition to `Class#field`, `Class`, and `@Annotation`.
 
 ## 3. Full Decompilation & Full-Text Search with `rg`
 

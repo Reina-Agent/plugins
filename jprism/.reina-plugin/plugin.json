@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "jprism",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "jprism",
   "icon": "logo.svg",
   "description": "纯 Rust Java/Android 二进制分析工具链：反编译 .class/JAR/WAR/APK/DEX/JImage、构建 .jidx 字节码调用图导航与 Java 序列化无损 JSON 编解码。需要先安装 jprism。 / Pure-Rust Java & Android binary toolkit: decompile .class/JAR/WAR/APK/DEX/JImage, navigate .jidx bytecode call graphs, and transcode Java ObjectStream payloads. Needs jprism installed.",
