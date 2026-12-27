@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "tools": [
+    {
+      "command": "jprism",
+      "name": "jprism",
+      "description": "纯 Rust Java/Android 反编译、DEX 转换与字节码调用图导航命令行工具（无需 JDK）。 / Standalone pure-Rust CLI for Java/Android decompilation, DEX conversion, and bytecode call-graph navigation (no JDK required).",
+      "install": {
+        "macos": "curl -fsSL https://github.com/7-e1even/jprism/releases/latest/download/install.sh | sh",
+        "linux": "curl -fsSL https://github.com/7-e1even/jprism/releases/latest/download/install.sh | sh",
+        "windows": "irm https://github.com/7-e1even/jprism/releases/latest/download/install.ps1 | iex"
+      },
+      "url": "https://github.com/7-e1even/jprism"
+    }
+  ],
+  "checks": [
+    {
+      "id": "jprism",
+      "label": "jprism",
+      "description": "检测 PATH 中是否已安装 jprism 命令行工具。 / Checks whether the jprism CLI is available on PATH.",
+      "type": "command",
+      "command": "jprism",
+      "okText": "已在 PATH 中找到 jprism / jprism is on PATH",
+      "missingText": "未找到 jprism，点击上方按钮一键安装 / jprism is not on PATH; use the install button above"
+    }
+  ],
+  "actions": [
+    {
+      "id": "update-jprism",
+      "label": "更新 jprism / Update jprism",
+      "description": "从 GitHub Releases 下载并校验最新预编译版本。 / Downloads and SHA-256 verifies the latest prebuilt binary from GitHub Releases.",
+      "buttonLabel": "更新 / Update",
+      "variant": "secondary",
+      "icon": "refresh",
+      "requires": [
+        "jprism"
+      ],
+      "run": {
+        "macos": "curl -fsSL https://github.com/7-e1even/jprism/releases/latest/download/install.sh | sh",
+        "linux": "curl -fsSL https://github.com/7-e1even/jprism/releases/latest/download/install.sh | sh",
+        "windows": "irm https://github.com/7-e1even/jprism/releases/latest/download/install.ps1 | iex"
+      }
+    }
+  ]
+}

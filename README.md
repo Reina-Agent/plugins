@@ -127,6 +127,7 @@ The skills of these plugins come from their own projects, and [sync-upstream](.g
 | [cua](cua/) | 操作这台电脑上的应用 / Uses the apps on this computer | [trycua/cua](https://github.com/trycua/cua) | MIT |
 | [ego](ego/) | 用 ego lite 浏览网页 / Browses with ego lite | [citrolabs/ego-lite](https://github.com/citrolabs/ego-lite) | MIT |
 | [excel](excel/) | 创建、读取和修改 Excel 表格 / Creates, reads and edits Excel spreadsheets | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
+| [jprism](jprism/) | 纯 Rust Java/Android 反编译、字节码调用图导航与序列化编解码 / Pure-Rust Java/Android decompiler, call-graph navigator, and ObjectStream codec | [7-e1even/jprism](https://github.com/7-e1even/jprism) | MIT |
 | [pdf](pdf/) | 读取、生成、合并和拆分 PDF，填写表单 / Reads, creates, merges and splits PDFs, and fills in forms | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 | [ppt](ppt/) | 创建、读取和修改 PowerPoint 演示文稿 / Creates, reads and edits PowerPoint decks | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 | [word](word/) | 创建、读取和修改 Word 文档 / Creates, reads and edits Word documents | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |

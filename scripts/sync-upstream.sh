@@ -86,6 +86,11 @@ update ego "$ego/plugins/ego/skills/ego-browser" "$ego/plugins/ego/LICENSE" \
   "$(jq -r .version "$ego/plugins/ego/.claude-plugin/plugin.json")" \
   "citrolabs/ego-lite@$(git -C "$ego" rev-parse --short HEAD)"
 
+jprism="$(checkout 7-e1even/jprism skills/jprism .reina-plugin)"
+update jprism "$jprism/skills/jprism" "$jprism/LICENSE" \
+  "$(jq -r .version "$jprism/.reina-plugin/plugin.json")" \
+  "7-e1even/jprism@$(git -C "$jprism" rev-parse --short HEAD)"
+
 # One plugin for each of anthropics/skills' document skills.
 docs="$(checkout anthropics/skills skills/docx skills/xlsx skills/pptx skills/pdf)"
 docs_version="$(git -C "$docs" show HEAD:.claude-plugin/marketplace.json | jq -r .metadata.version)"

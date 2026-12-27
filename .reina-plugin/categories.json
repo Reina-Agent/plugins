@@ -19,7 +19,7 @@
     {
       "id": "developer-tools",
       "labels": { "en": "Developer tools", "zh": "开发工具" },
-      "plugins": ["rtk", "t3code"]
+      "plugins": ["rtk", "t3code", "jprism"]
     }
   ]
 }

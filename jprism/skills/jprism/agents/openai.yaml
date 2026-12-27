@@ -1,0 +1,7 @@
+interface:
+  display_name: "jprism"
+  short_description: "Java & Android bytecode decompiler and call-graph navigator"
+  icon_small: "./assets/logo.svg"
+  icon_large: "./assets/logo.svg"
+  brand_color: "#EC5A0E"
+  default_prompt: "Use $jprism to index, navigate call graphs, or decompile Java/Android binaries."
