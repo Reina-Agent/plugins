@@ -15,6 +15,12 @@ Before running commands, check whether `jprism` is on `PATH`:
 command -v jprism && jprism --version
 ```
 
+If already installed but older than `0.1.2` (e.g. missing `index --add` or `nav show` method wildcards), upgrade in place (SHA-256 verified):
+
+```bash
+jprism update
+```
+
 If missing, install the prebuilt binary (verifies SHA-256 against `checksums.txt`, installs to `~/.local/bin` by default):
 
 - **macOS / Linux**:
@@ -33,8 +39,10 @@ If `~/.local/bin` is not yet in `PATH`, invoke `"$HOME/.local/bin/jprism"` direc
 When analyzing a JAR, WAR, EAR, APK, JImage, or a directory of libraries (`WEB-INF/lib/`), **do not blindly decompile every class to disk first**. Instead, build a compact `.jidx` structural index, navigate the call graph, and decompile only the exact methods or classes you need:
 
 ```bash
-# 1. Build a compact binary call-graph & symbol index (supports nested archives and APK/DEX)
+# 1. Build a compact binary call-graph & symbol index (supports nested archives, directories, and APK/DEX)
 jprism index app.war -o /tmp/app.jidx
+# Incrementally add newly discovered dependency JARs into the SAME index (no fragmented per-JAR .jidx files!)
+jprism index --add extra-dep.jar libs/ -o /tmp/app.jidx
 export JPRISM_INDEX=/tmp/app.jidx
 
 # 2. Survey scope, entrypoints, annotations, and class hierarchy
@@ -56,8 +64,9 @@ jprism nav refs "@RequestMapping"
 jprism nav refs "com.example.Config#secretKey"
 jprism nav refs "javax.naming.InitialContext"
 
-# 6. On-demand decompile ONLY the target method or class directly from the indexed archive
+# 6. On-demand decompile ONLY the target method(s) or class directly from the indexed archive
 jprism nav show "com.example.web.AuthFilter#doFilter"
+jprism nav show "org.apache.cxf.jaxrs.utils.JAXRSUtils#*Path*"
 jprism nav show "com.example.web.AuthFilter"
 ```
 
@@ -70,7 +79,10 @@ jprism nav show "com.example.web.AuthFilter"
 - **Structured output**: pass `--json` to `jprism index`, `classinfo`, `inspect`, or any `jprism nav` subcommand when scripting or filtering.
 - **Token safety**: use `-l <N>` (`--limit`, default `50`) and `--defined-only` (in `nav find`) to avoid flooding context.
 - **Shell quoting**: always quote targets containing `#`, `*`, `@`, or `()` (e.g. `"com.foo.Bar#baz(String)"`).
-- **Overloaded & batched `nav show`**: `jprism nav show "pkg.Cls#method"` automatically decompiles **all overloads** of `method` on `Cls` in one call (narrow with parameter types like `"pkg.Cls#a(Node, String)"` or paste `"pkg.Cls#a(Node, String) -> Properties"` directly from `callers`/`refs`). Pass multiple targets in a single invocation (`jprism nav show "Cls#m1" "Cls#m2"`) and use `"Cls#static"` for static initializers (`<clinit>`).
+- **Overloaded, wildcard & batched `nav show`**:
+  - Prefer `nav outline <Class>` + `nav show "Class#method"` (or method wildcards like `"JAXRSUtils#*Path*"`) on large utility classes instead of dumping the whole class.
+  - `jprism nav show "pkg.Cls#method"` automatically decompiles **all overloads** of `method` on `Cls` in one call (narrow with parameter types like `"pkg.Cls#a(Node, String)"` or paste `"pkg.Cls#a(Node, String) -> Properties"` directly from `callers`/`refs`). Pass multiple targets in a single invocation (`jprism nav show "Cls#m1" "Cls#m2"`) and use `"Cls#static"` for static initializers (`<clinit>`).
+- **Incremental cross-JAR indexing**: pass a directory (`jprism index WEB-INF/lib/ -o /tmp/app.jidx`) or grow an existing index with `jprism index --add new.jar -o /tmp/app.jidx` instead of creating separate `.jidx` files per JAR — this keeps cross-JAR `callers`/`path`/`show` unified and avoids `class is external` errors.
 - **Bare field refs**: `jprism nav refs` accepts bare field names (`jprism nav refs "secretKey"`) in addition to `Class#field`, `Class`, and `@Annotation`.
 
 ## 3. Full Decompilation & Full-Text Search with `rg`
